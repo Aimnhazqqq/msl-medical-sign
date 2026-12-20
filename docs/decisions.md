@@ -124,3 +124,14 @@ Each entry gives the date, the decision, the reason and the alternatives conside
 - **Run log:** the columns `learning_rate`, `threads` and `workers` were added to `results/runs.csv`. The
   other values of the 14 Phase 2 lines were not changed. Their round 1 was repeated with the new code and
   gave exactly the same results.
+
+## 2026-12-21: Which model the ablations and Exp 2 use
+- **Decision:** the ablations (Exp 3) and Exp 2 use the Transformer with the conv1d stem.
+- **Reason:** CLAUDE.md says "the best model from Exp 1". On the validation signers the two Transformers
+  are equal (mean validation macro F1 0.565 and 0.564). The linear stem is ahead only on the test signers
+  (0.483 against 0.462, p = 0.69). Choosing a model because of its test score would use the test signers
+  to choose settings, which the protocol forbids. Without a validation difference, we keep the proposed
+  model, which CLAUDE.md already names as the reference for the ablation table (for example 3a). It is
+  also the more even of the two across signers (SD 0.085 against 0.153).
+- **Alternatives:** the linear Transformer (higher test mean, but chosen on test data); running every
+  ablation on both Transformers (double the time for a difference that is not significant).

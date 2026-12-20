@@ -112,3 +112,72 @@ Mean test accuracy: BiLSTM 0.580 (121 of 209 clips correct), Transformer 0.626 (
 - Validation macro F1 is higher than test macro F1 (0.145 for the BiLSTM, 0.214 for the Transformer),
   because the best epoch is chosen on the validation signer. Only test scores should be reported.
 - The two models were trained at the same time, so `train_seconds` in these rows must not be used in Exp 4.
+
+## Phase 3, Exp 1: three models on all 40 signs (LOSO, 3 seeds)
+
+### What was run
+- BiLSTM, Transformer with a linear stem, Transformer with a conv1d stem (the proposed hybrid).
+- All 40 signs, all 837 clips, the 7 LOSO rounds, seeds 0, 1 and 2: 63 runs, no failures. Each run tried
+  learning rates 0.001 and 0.0005 and kept the better one on its own validation signer.
+- Same features (227 per frame, 32 frames), same augmentation, same budget for all three models.
+- 6 runs at a time, 2 h 9 min in total (21 December 2026, 03:22 to 05:31).
+- Commands: `src/train.py --config configs/exp1_*.yaml --seeds 0 1 2 --workers 6`, then `src/evaluate.py`,
+  `src/stats.py`, `src/error_analysis.py` and `src/figures.py` with `--out exp1`.
+
+### Test macro F1 per held-out signer (mean of 3 seeds)
+Chance is 1/40 = 0.025.
+
+| Model | Amy | Albert | Choo | Ernest | Joel | Sue | Sue_mum | Mean | SD |
+|---|---|---|---|---|---|---|---|---|---|
+| BiLSTM | 0.293 | 0.323 | 0.479 | 0.380 | 0.318 | 0.457 | 0.409 | 0.380 | 0.072 |
+| Transformer (linear) | 0.297 | 0.470 | 0.598 | 0.284 | 0.524 | 0.709 | 0.496 | **0.483** | 0.153 |
+| Transformer (conv1d) | 0.393 | 0.424 | 0.546 | 0.379 | 0.471 | 0.606 | 0.416 | 0.462 | 0.085 |
+
+Mean accuracy: 0.452, 0.547 and 0.523. Mean top-5 accuracy: 0.812, 0.814 and 0.786.
+Mean over the 7 signers for each seed: BiLSTM 0.379 / 0.369 / 0.393; linear 0.478 / 0.477 / 0.493;
+conv1d 0.475 / 0.453 / 0.458. The order of the models is the same for every seed.
+Tables: `results/tables/exp1_*`. Figures: `results/figures/exp1_per_signer_macro_f1.png`,
+`results/figures/exp1_training_curves.png`.
+
+### Wilcoxon signed-rank test (per-signer macro F1, 7 pairs; smallest possible p = 0.016)
+
+| Comparison | Mean difference | Signers better / worse | p |
+|---|---|---|---|
+| conv1d vs BiLSTM | +0.082 | 6 / 1 | 0.031 |
+| linear vs BiLSTM | +0.103 | 6 / 1 | 0.078 |
+| conv1d vs linear | −0.020 | 2 / 5 | 0.688 |
+
+### What we see
+1. **Both Transformers beat the BiLSTM** on 6 of the 7 signers. Only the conv1d difference reaches
+   p < 0.05, and with 7 signers and 3 tests this is weak evidence, not proof.
+2. **The proposed conv1d stem did not beat the plain Transformer.** The linear stem is 0.020 higher on
+   average (p = 0.69: no real difference). This is a negative result for the hybrid. On the validation
+   signers the two are equal (mean validation macro F1 0.565 and 0.564).
+3. **The conv1d stem is more even across signers.** Its SD is 0.085 against 0.153, and its worst signer
+   scores 0.379 against 0.284. Its seeds also agree more closely (see the whiskers in the figure).
+4. **Left-handed signers are hard for the plain Transformer.** Mean macro F1 for Amy and Ernest against the
+   five right-handed signers: BiLSTM 0.336 / 0.397, linear 0.290 / 0.559, conv1d 0.386 / 0.493. The linear
+   model loses most on the two left-handed people. Training has one left-handed signer in rounds 1, 4, 6
+   and 7 (Amy is the test or validation signer there), and two in rounds 2, 3 and 5. Ablation 3f (mirroring) tests this directly.
+5. **The hardest signs are made at the face:** Pil, Hidung, Gigi, Bibir, Mata, Lidah, Mulut (per-sign F1
+   0.09 to 0.23 for conv1d). They differ mainly in which part of the face the finger touches. The model
+   has no face landmarks, only the few face points of the pose. This is a likely cause, not a proven one.
+6. **Most confused pairs** (counts summed over 3 seeds): Jururawat / Demam (BiLSTM 50, linear 40,
+   conv1d 29), Kulit / Tulang (47, 34, 41), Bengkak / Krim (linear 33, conv1d 26), Jantung / Asma
+   (BiLSTM 40). **Perut / Sakit perut** was confused 14, 12 and 3 times: not among the top 10.
+7. **Missing hands go with errors for Albert and Sue_mum.** For conv1d, the moving hand is missing in
+   20.5% of the frames of Albert's wrong clips against 15.4% of his correct ones, and 22.3% against 12.2%
+   for Sue_mum. For the other signers the rates are almost equal, so missing hands explain only part of
+   the errors.
+8. **Overfitting to the training signers:** training accuracy is 0.88 (BiLSTM) and 0.93 to 0.94
+   (Transformers), against 0.45 to 0.55 on new signers. The validation loss stops falling after about
+   20 to 40 epochs while the training loss keeps falling (training curves figure). The best epochs had a
+   median of 55, 67 and 55 (BiLSTM, linear, conv1d).
+
+### Limits
+- Each test signer has about 120 clips (3 per sign), so per-sign F1 for one signer is very noisy. The
+  per-sign and confusion tables add up all 7 signers and 3 seeds.
+- The validation signer is one person, and its macro F1 jumps by up to 0.1 between epochs, so the epoch
+  that is kept is partly luck. This adds to the spread between seeds.
+- `train_seconds` comes from 6 runs at once and includes both learning rates. Exp 4 measures speed alone.
+- The 3 tests above are not corrected for multiple comparisons.

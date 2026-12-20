@@ -1,0 +1,4 @@
+config,Amy,Albert,Choo,Ernest,Joel,Sue,Sue_mum,mean,sd
+exp1_bilstm,0.853,0.872,0.767,0.922,0.922,0.747,0.761,0.835,0.076
+exp1_transformer_linear,0.894,0.814,0.697,0.944,0.916,0.728,0.786,0.826,0.095
+exp1_transformer_conv1d,0.836,0.836,0.736,0.902,0.899,0.764,0.731,0.815,0.072
