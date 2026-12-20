@@ -1,0 +1,79 @@
+# Design decisions
+
+Each entry gives the date, the decision, the reason and the alternatives considered.
+
+## 2026-12-21: Download only the word clips
+- **Decision:** download the 837 clips of signs 1 to 40 and the two CSV files (6.1 GB).
+- **Reason:** the project recognises isolated word signs only.
+- **Alternatives:** the full dataset (9.2 GB, adds 203 sentence clips); running extraction on Kaggle.
+
+## 2026-12-21: The dataset has 837 word clips, not 835
+- **Finding:** the Kaggle file list has 837 word clips out of 840 possible. Missing: `Joel_31_c`,
+  `Sue_12_c` and `Sue_mum_25_c`.
+- **Reason for the difference:** the two Kaggle CSV files have no header row. They hold 677 and
+  160 rows. Reading them with a default header loses one row each, which gives 676 + 159 = 835.
+- **Decision:** read both CSV files with `header=None` and use all 837 clips.
+
+## 2026-12-21: Sign names are not in the dataset files
+
+**Superseded the same day:** the full list was found on Kaggle. See "All 40 sign names" below.
+
+- **Finding:** the CSV files hold only a path and a label number. The authors' web page and GitHub
+  repository have no list of sign names either.
+- **Decision:** leave `malay` and `english` blank in `data/labels.csv`. Do not guess.
+- **TODO (team):** find the names, for example in the authors' paper, by asking the authors, or by
+  asking someone who knows BIM to watch one clip per sign.
+
+## 2026-12-21: Use the MediaPipe Tasks HolisticLandmarker
+- **Finding:** MediaPipe 1.5.0 on Python 3.14.8 has no `mp.solutions`, so `mp.solutions.holistic`
+  cannot be used. The Tasks `HolisticLandmarker` runs correctly on real clips from the dataset.
+- **Decision:** use `HolisticLandmarker` in VIDEO mode with its default confidence thresholds (0.5)
+  and a new landmarker for every clip, so tracking never carries over between videos.
+- **Model file:** Google's `holistic_landmarker.task` (float16), 13.7 MB, SHA-256
+  `e2dab61191e2dcd0a15f943d8e3ed1dce13c82dfa597b9dd39f562975a50c3f8`.
+- **Checks:** the detected left and right hands lie on the matching pose wrists (2 clips tested).
+  Two separate runs on 8 clips gave identical keypoints.
+- **Alternatives:** an older MediaPipe release that still has `mp.solutions` (needs an older Python);
+  IMAGE mode, which treats each frame separately and does not use tracking.
+
+## 2026-12-21: Sign names for signs 1 and 23 to 32
+- **Finding:** a team member supplied a screenshot of a numbered Malay/English list for signs 23 to
+  32. Sign 1 (Badan / Body) comes from a sample on the authors' project page, `albert_body_badan.gif`,
+  whose frames match `Albert_1_a.mp4`.
+- **Check:** we looked at the middle frame of signs 23 to 32 for Amy and Ernest. The clearest ones
+  (cough, vomit, flu, fever, headache, stomach) match the list, so the list numbers are the sign
+  numbers in the file names. This is a visual check, not a confirmation by a BIM signer.
+- **Decision:** copy these names into `data/labels.csv` exactly as written in the source.
+- **TODO (team):** add the names of signs 2 to 22 and 33 to 40, and record where the list comes from.
+
+## 2026-12-21: All 40 sign names
+- **Source:** the numbered list of 40 glosses in the dataset's text on its Kaggle page
+  (https://www.kaggle.com/datasets/arkuuu21/msl-medical), copied by a team member. This completes the
+  TODO in the entry above.
+- **Check:** the list agrees with the 11 names saved earlier. We also looked at the middle frame of
+  16 signs outside 23 to 32, for one or two signers, and each fits its name. This is a visual check,
+  not a confirmation by a BIM signer.
+- **Changes to the source text:** sign 3 is written as "Nurse / Jururawat", the other way round from
+  the rest, so we swapped it. The English name of sign 31 was also changed (next point).
+- **English name of sign 31:** the source lists both Sakit perut (31) and Perut (40) as "Stomach". The
+  team agreed to use "Stomach ache" for sign 31, so the app does not show one word for two signs.
+
+## 2026-12-21: Starting subset of 10 signs
+- **Decision:** signs 3, 8, 24, 27, 28, 29, 30, 31, 35 and 40 (`configs/subset.yaml`), 209 clips.
+- **Reason:** every signer recorded all ten. Only `Joel_31_c` is missing. The set mixes signs made in
+  similar places, which should be hard to tell apart, with clearly different ones:
+  - stomach: Perut (40) and Sakit perut (31)
+  - forehead and side of the head: Demam (29), Sakit Kepala (30) and Jururawat (3)
+  - mouth and nose: Batuk (24) and Selesema (28)
+  - two hands or large body movement: Doktor (8), Kecemasan (35) and Muntah (27)
+- **Fairness:** chosen from the names, clip counts and a few video frames, before training any model.
+- **Alternatives:** the first 10 signs (mostly body parts, without the Perut pair); a random 10 (might
+  leave out the similar signs we want to study).
+
+## 2026-12-21: Extract two clips at a time
+- **Decision:** run the extraction with 2 worker processes.
+- **Reason:** in a test on 8 clips it was faster overall (47 ms per frame against 74 ms) and gave
+  identical keypoints. The laptop had only about 2 GB of free memory, so 4 workers were not tried.
+- **Consequence:** each clip takes longer when two run together, so these times are not used for
+  Exp 4. Exp 4 will time a sample of clips one at a time.
+- **Alternative:** one clip at a time (about 96 minutes instead of 61, estimated).

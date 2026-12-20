@@ -1,0 +1,13 @@
+# Starting subset for Phase 2: 10 signs recorded by all 7 signers.
+# Chosen before any model was trained. The reasons are in docs/decisions.md.
+sign_numbers:
+  - 3   # Jururawat / Nurse
+  - 8   # Doktor / Doctor
+  - 24  # Batuk / Cough
+  - 27  # Muntah / Vomit
+  - 28  # Selesema / Flu
+  - 29  # Demam / Fever
+  - 30  # Sakit Kepala / Headache
+  - 31  # Sakit perut / Stomach ache
+  - 35  # Kecemasan / Emergency
+  - 40  # Perut / Stomach
