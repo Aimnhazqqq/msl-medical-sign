@@ -84,3 +84,25 @@ Each entry gives the date, the decision, the reason and the alternatives conside
   rebuild them. Teammates and the Flask app need the file. It is also very small.
 - **Alternative:** ignore all of `data/`, as first planned. A new copy of the repository would then have
   no sign names.
+
+## 2026-12-21: Missing points stay empty (NaN) until the last step
+- **Decision:** missing hand points become 0 only when the model input is built. When a clip is resampled
+  and one of the two neighbouring frames has no hand, the nearest frame is copied.
+- **Reason:** averaging a real position with a 0 would invent a position near the middle of the shoulders.
+- **Alternative:** set missing points to 0 right after normalisation, then interpolate.
+
+## 2026-12-21: Depth (z) of the hands is not moved
+- **Decision:** the middle of the shoulders is subtracted from x, y and z of the pose, but only from x and
+  y of the hands. z is multiplied by width / height like x, because MediaPipe gives both about the same scale.
+- **Reason:** MediaPipe measures the z of a hand from its own wrist, not from the body.
+- **Alternative:** leave out z completely (`use_z: false`, optional ablation 3g).
+
+## 2026-12-21: How the best epoch is chosen
+- **Decision:** the highest validation macro F1 wins. If two epochs are equal, the lower validation loss wins.
+- **Reason:** the validation signer has few clips (30 in the subset), so equal F1 scores are common.
+- **Alternative:** validation loss only. Macro F1 is the score we report, so we select on it.
+
+## 2026-12-21: Same settings for both models in Phase 2
+- **Decision:** learning rate 0.001 and all other default settings for both models, without tuning.
+- **Reason:** this phase checks the pipeline. Tuning comes before Exp 1 and uses validation scores only.
+- **Alternative:** 0.0005 for the Transformer, as suggested in the plan. To be compared in Phase 3.

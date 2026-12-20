@@ -1,0 +1,841 @@
+round,part,signers,sign_number,malay,clips
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,1,Badan,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,2,Bahu,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,3,Jururawat,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,4,Jari,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,5,Kaki,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,6,Kulit,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,7,Leher,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,8,Doktor,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,9,Bibir,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,10,Gigi,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,11,Hidung,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,12,Lidah,14
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,13,Mata,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,14,Mulut,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,15,Lemah,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,16,Tulang,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,17,Sinar - X,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,18,Tulang Rusuk,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,19,Darah,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,20,Jantung,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,21,Kesakitan,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,22,Buah Pinggang,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,23,Asma,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,24,Batuk,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,25,Bengkak,14
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,26,Gatal-Gatal,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,27,Muntah,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,28,Selesema,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,29,Demam,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,30,Sakit Kepala,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,31,Sakit perut,14
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,32,Sakit Pinggang,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,33,Sakit tekak,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,34,Bedah,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,35,Kecemasan,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,36,Krim,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,37,Pil,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,38,Mengandung,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,39,Penat,15
+1,train,Choo+Ernest+Joel+Sue+Sue_mum,40,Perut,15
+1,val,Albert,1,Badan,3
+1,val,Albert,2,Bahu,3
+1,val,Albert,3,Jururawat,3
+1,val,Albert,4,Jari,3
+1,val,Albert,5,Kaki,3
+1,val,Albert,6,Kulit,3
+1,val,Albert,7,Leher,3
+1,val,Albert,8,Doktor,3
+1,val,Albert,9,Bibir,3
+1,val,Albert,10,Gigi,3
+1,val,Albert,11,Hidung,3
+1,val,Albert,12,Lidah,3
+1,val,Albert,13,Mata,3
+1,val,Albert,14,Mulut,3
+1,val,Albert,15,Lemah,3
+1,val,Albert,16,Tulang,3
+1,val,Albert,17,Sinar - X,3
+1,val,Albert,18,Tulang Rusuk,3
+1,val,Albert,19,Darah,3
+1,val,Albert,20,Jantung,3
+1,val,Albert,21,Kesakitan,3
+1,val,Albert,22,Buah Pinggang,3
+1,val,Albert,23,Asma,3
+1,val,Albert,24,Batuk,3
+1,val,Albert,25,Bengkak,3
+1,val,Albert,26,Gatal-Gatal,3
+1,val,Albert,27,Muntah,3
+1,val,Albert,28,Selesema,3
+1,val,Albert,29,Demam,3
+1,val,Albert,30,Sakit Kepala,3
+1,val,Albert,31,Sakit perut,3
+1,val,Albert,32,Sakit Pinggang,3
+1,val,Albert,33,Sakit tekak,3
+1,val,Albert,34,Bedah,3
+1,val,Albert,35,Kecemasan,3
+1,val,Albert,36,Krim,3
+1,val,Albert,37,Pil,3
+1,val,Albert,38,Mengandung,3
+1,val,Albert,39,Penat,3
+1,val,Albert,40,Perut,3
+1,test,Amy,1,Badan,3
+1,test,Amy,2,Bahu,3
+1,test,Amy,3,Jururawat,3
+1,test,Amy,4,Jari,3
+1,test,Amy,5,Kaki,3
+1,test,Amy,6,Kulit,3
+1,test,Amy,7,Leher,3
+1,test,Amy,8,Doktor,3
+1,test,Amy,9,Bibir,3
+1,test,Amy,10,Gigi,3
+1,test,Amy,11,Hidung,3
+1,test,Amy,12,Lidah,3
+1,test,Amy,13,Mata,3
+1,test,Amy,14,Mulut,3
+1,test,Amy,15,Lemah,3
+1,test,Amy,16,Tulang,3
+1,test,Amy,17,Sinar - X,3
+1,test,Amy,18,Tulang Rusuk,3
+1,test,Amy,19,Darah,3
+1,test,Amy,20,Jantung,3
+1,test,Amy,21,Kesakitan,3
+1,test,Amy,22,Buah Pinggang,3
+1,test,Amy,23,Asma,3
+1,test,Amy,24,Batuk,3
+1,test,Amy,25,Bengkak,3
+1,test,Amy,26,Gatal-Gatal,3
+1,test,Amy,27,Muntah,3
+1,test,Amy,28,Selesema,3
+1,test,Amy,29,Demam,3
+1,test,Amy,30,Sakit Kepala,3
+1,test,Amy,31,Sakit perut,3
+1,test,Amy,32,Sakit Pinggang,3
+1,test,Amy,33,Sakit tekak,3
+1,test,Amy,34,Bedah,3
+1,test,Amy,35,Kecemasan,3
+1,test,Amy,36,Krim,3
+1,test,Amy,37,Pil,3
+1,test,Amy,38,Mengandung,3
+1,test,Amy,39,Penat,3
+1,test,Amy,40,Perut,3
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,1,Badan,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,2,Bahu,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,3,Jururawat,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,4,Jari,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,5,Kaki,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,6,Kulit,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,7,Leher,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,8,Doktor,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,9,Bibir,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,10,Gigi,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,11,Hidung,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,12,Lidah,14
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,13,Mata,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,14,Mulut,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,15,Lemah,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,16,Tulang,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,17,Sinar - X,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,18,Tulang Rusuk,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,19,Darah,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,20,Jantung,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,21,Kesakitan,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,22,Buah Pinggang,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,23,Asma,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,24,Batuk,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,25,Bengkak,14
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,26,Gatal-Gatal,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,27,Muntah,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,28,Selesema,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,29,Demam,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,30,Sakit Kepala,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,31,Sakit perut,14
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,32,Sakit Pinggang,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,33,Sakit tekak,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,34,Bedah,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,35,Kecemasan,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,36,Krim,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,37,Pil,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,38,Mengandung,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,39,Penat,15
+2,train,Amy+Ernest+Joel+Sue+Sue_mum,40,Perut,15
+2,val,Choo,1,Badan,3
+2,val,Choo,2,Bahu,3
+2,val,Choo,3,Jururawat,3
+2,val,Choo,4,Jari,3
+2,val,Choo,5,Kaki,3
+2,val,Choo,6,Kulit,3
+2,val,Choo,7,Leher,3
+2,val,Choo,8,Doktor,3
+2,val,Choo,9,Bibir,3
+2,val,Choo,10,Gigi,3
+2,val,Choo,11,Hidung,3
+2,val,Choo,12,Lidah,3
+2,val,Choo,13,Mata,3
+2,val,Choo,14,Mulut,3
+2,val,Choo,15,Lemah,3
+2,val,Choo,16,Tulang,3
+2,val,Choo,17,Sinar - X,3
+2,val,Choo,18,Tulang Rusuk,3
+2,val,Choo,19,Darah,3
+2,val,Choo,20,Jantung,3
+2,val,Choo,21,Kesakitan,3
+2,val,Choo,22,Buah Pinggang,3
+2,val,Choo,23,Asma,3
+2,val,Choo,24,Batuk,3
+2,val,Choo,25,Bengkak,3
+2,val,Choo,26,Gatal-Gatal,3
+2,val,Choo,27,Muntah,3
+2,val,Choo,28,Selesema,3
+2,val,Choo,29,Demam,3
+2,val,Choo,30,Sakit Kepala,3
+2,val,Choo,31,Sakit perut,3
+2,val,Choo,32,Sakit Pinggang,3
+2,val,Choo,33,Sakit tekak,3
+2,val,Choo,34,Bedah,3
+2,val,Choo,35,Kecemasan,3
+2,val,Choo,36,Krim,3
+2,val,Choo,37,Pil,3
+2,val,Choo,38,Mengandung,3
+2,val,Choo,39,Penat,3
+2,val,Choo,40,Perut,3
+2,test,Albert,1,Badan,3
+2,test,Albert,2,Bahu,3
+2,test,Albert,3,Jururawat,3
+2,test,Albert,4,Jari,3
+2,test,Albert,5,Kaki,3
+2,test,Albert,6,Kulit,3
+2,test,Albert,7,Leher,3
+2,test,Albert,8,Doktor,3
+2,test,Albert,9,Bibir,3
+2,test,Albert,10,Gigi,3
+2,test,Albert,11,Hidung,3
+2,test,Albert,12,Lidah,3
+2,test,Albert,13,Mata,3
+2,test,Albert,14,Mulut,3
+2,test,Albert,15,Lemah,3
+2,test,Albert,16,Tulang,3
+2,test,Albert,17,Sinar - X,3
+2,test,Albert,18,Tulang Rusuk,3
+2,test,Albert,19,Darah,3
+2,test,Albert,20,Jantung,3
+2,test,Albert,21,Kesakitan,3
+2,test,Albert,22,Buah Pinggang,3
+2,test,Albert,23,Asma,3
+2,test,Albert,24,Batuk,3
+2,test,Albert,25,Bengkak,3
+2,test,Albert,26,Gatal-Gatal,3
+2,test,Albert,27,Muntah,3
+2,test,Albert,28,Selesema,3
+2,test,Albert,29,Demam,3
+2,test,Albert,30,Sakit Kepala,3
+2,test,Albert,31,Sakit perut,3
+2,test,Albert,32,Sakit Pinggang,3
+2,test,Albert,33,Sakit tekak,3
+2,test,Albert,34,Bedah,3
+2,test,Albert,35,Kecemasan,3
+2,test,Albert,36,Krim,3
+2,test,Albert,37,Pil,3
+2,test,Albert,38,Mengandung,3
+2,test,Albert,39,Penat,3
+2,test,Albert,40,Perut,3
+3,train,Albert+Amy+Joel+Sue+Sue_mum,1,Badan,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,2,Bahu,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,3,Jururawat,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,4,Jari,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,5,Kaki,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,6,Kulit,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,7,Leher,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,8,Doktor,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,9,Bibir,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,10,Gigi,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,11,Hidung,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,12,Lidah,14
+3,train,Albert+Amy+Joel+Sue+Sue_mum,13,Mata,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,14,Mulut,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,15,Lemah,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,16,Tulang,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,17,Sinar - X,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,18,Tulang Rusuk,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,19,Darah,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,20,Jantung,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,21,Kesakitan,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,22,Buah Pinggang,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,23,Asma,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,24,Batuk,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,25,Bengkak,14
+3,train,Albert+Amy+Joel+Sue+Sue_mum,26,Gatal-Gatal,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,27,Muntah,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,28,Selesema,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,29,Demam,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,30,Sakit Kepala,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,31,Sakit perut,14
+3,train,Albert+Amy+Joel+Sue+Sue_mum,32,Sakit Pinggang,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,33,Sakit tekak,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,34,Bedah,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,35,Kecemasan,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,36,Krim,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,37,Pil,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,38,Mengandung,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,39,Penat,15
+3,train,Albert+Amy+Joel+Sue+Sue_mum,40,Perut,15
+3,val,Ernest,1,Badan,3
+3,val,Ernest,2,Bahu,3
+3,val,Ernest,3,Jururawat,3
+3,val,Ernest,4,Jari,3
+3,val,Ernest,5,Kaki,3
+3,val,Ernest,6,Kulit,3
+3,val,Ernest,7,Leher,3
+3,val,Ernest,8,Doktor,3
+3,val,Ernest,9,Bibir,3
+3,val,Ernest,10,Gigi,3
+3,val,Ernest,11,Hidung,3
+3,val,Ernest,12,Lidah,3
+3,val,Ernest,13,Mata,3
+3,val,Ernest,14,Mulut,3
+3,val,Ernest,15,Lemah,3
+3,val,Ernest,16,Tulang,3
+3,val,Ernest,17,Sinar - X,3
+3,val,Ernest,18,Tulang Rusuk,3
+3,val,Ernest,19,Darah,3
+3,val,Ernest,20,Jantung,3
+3,val,Ernest,21,Kesakitan,3
+3,val,Ernest,22,Buah Pinggang,3
+3,val,Ernest,23,Asma,3
+3,val,Ernest,24,Batuk,3
+3,val,Ernest,25,Bengkak,3
+3,val,Ernest,26,Gatal-Gatal,3
+3,val,Ernest,27,Muntah,3
+3,val,Ernest,28,Selesema,3
+3,val,Ernest,29,Demam,3
+3,val,Ernest,30,Sakit Kepala,3
+3,val,Ernest,31,Sakit perut,3
+3,val,Ernest,32,Sakit Pinggang,3
+3,val,Ernest,33,Sakit tekak,3
+3,val,Ernest,34,Bedah,3
+3,val,Ernest,35,Kecemasan,3
+3,val,Ernest,36,Krim,3
+3,val,Ernest,37,Pil,3
+3,val,Ernest,38,Mengandung,3
+3,val,Ernest,39,Penat,3
+3,val,Ernest,40,Perut,3
+3,test,Choo,1,Badan,3
+3,test,Choo,2,Bahu,3
+3,test,Choo,3,Jururawat,3
+3,test,Choo,4,Jari,3
+3,test,Choo,5,Kaki,3
+3,test,Choo,6,Kulit,3
+3,test,Choo,7,Leher,3
+3,test,Choo,8,Doktor,3
+3,test,Choo,9,Bibir,3
+3,test,Choo,10,Gigi,3
+3,test,Choo,11,Hidung,3
+3,test,Choo,12,Lidah,3
+3,test,Choo,13,Mata,3
+3,test,Choo,14,Mulut,3
+3,test,Choo,15,Lemah,3
+3,test,Choo,16,Tulang,3
+3,test,Choo,17,Sinar - X,3
+3,test,Choo,18,Tulang Rusuk,3
+3,test,Choo,19,Darah,3
+3,test,Choo,20,Jantung,3
+3,test,Choo,21,Kesakitan,3
+3,test,Choo,22,Buah Pinggang,3
+3,test,Choo,23,Asma,3
+3,test,Choo,24,Batuk,3
+3,test,Choo,25,Bengkak,3
+3,test,Choo,26,Gatal-Gatal,3
+3,test,Choo,27,Muntah,3
+3,test,Choo,28,Selesema,3
+3,test,Choo,29,Demam,3
+3,test,Choo,30,Sakit Kepala,3
+3,test,Choo,31,Sakit perut,3
+3,test,Choo,32,Sakit Pinggang,3
+3,test,Choo,33,Sakit tekak,3
+3,test,Choo,34,Bedah,3
+3,test,Choo,35,Kecemasan,3
+3,test,Choo,36,Krim,3
+3,test,Choo,37,Pil,3
+3,test,Choo,38,Mengandung,3
+3,test,Choo,39,Penat,3
+3,test,Choo,40,Perut,3
+4,train,Albert+Amy+Choo+Sue+Sue_mum,1,Badan,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,2,Bahu,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,3,Jururawat,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,4,Jari,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,5,Kaki,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,6,Kulit,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,7,Leher,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,8,Doktor,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,9,Bibir,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,10,Gigi,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,11,Hidung,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,12,Lidah,14
+4,train,Albert+Amy+Choo+Sue+Sue_mum,13,Mata,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,14,Mulut,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,15,Lemah,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,16,Tulang,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,17,Sinar - X,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,18,Tulang Rusuk,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,19,Darah,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,20,Jantung,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,21,Kesakitan,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,22,Buah Pinggang,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,23,Asma,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,24,Batuk,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,25,Bengkak,14
+4,train,Albert+Amy+Choo+Sue+Sue_mum,26,Gatal-Gatal,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,27,Muntah,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,28,Selesema,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,29,Demam,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,30,Sakit Kepala,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,31,Sakit perut,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,32,Sakit Pinggang,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,33,Sakit tekak,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,34,Bedah,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,35,Kecemasan,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,36,Krim,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,37,Pil,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,38,Mengandung,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,39,Penat,15
+4,train,Albert+Amy+Choo+Sue+Sue_mum,40,Perut,15
+4,val,Joel,1,Badan,3
+4,val,Joel,2,Bahu,3
+4,val,Joel,3,Jururawat,3
+4,val,Joel,4,Jari,3
+4,val,Joel,5,Kaki,3
+4,val,Joel,6,Kulit,3
+4,val,Joel,7,Leher,3
+4,val,Joel,8,Doktor,3
+4,val,Joel,9,Bibir,3
+4,val,Joel,10,Gigi,3
+4,val,Joel,11,Hidung,3
+4,val,Joel,12,Lidah,3
+4,val,Joel,13,Mata,3
+4,val,Joel,14,Mulut,3
+4,val,Joel,15,Lemah,3
+4,val,Joel,16,Tulang,3
+4,val,Joel,17,Sinar - X,3
+4,val,Joel,18,Tulang Rusuk,3
+4,val,Joel,19,Darah,3
+4,val,Joel,20,Jantung,3
+4,val,Joel,21,Kesakitan,3
+4,val,Joel,22,Buah Pinggang,3
+4,val,Joel,23,Asma,3
+4,val,Joel,24,Batuk,3
+4,val,Joel,25,Bengkak,3
+4,val,Joel,26,Gatal-Gatal,3
+4,val,Joel,27,Muntah,3
+4,val,Joel,28,Selesema,3
+4,val,Joel,29,Demam,3
+4,val,Joel,30,Sakit Kepala,3
+4,val,Joel,31,Sakit perut,2
+4,val,Joel,32,Sakit Pinggang,3
+4,val,Joel,33,Sakit tekak,3
+4,val,Joel,34,Bedah,3
+4,val,Joel,35,Kecemasan,3
+4,val,Joel,36,Krim,3
+4,val,Joel,37,Pil,3
+4,val,Joel,38,Mengandung,3
+4,val,Joel,39,Penat,3
+4,val,Joel,40,Perut,3
+4,test,Ernest,1,Badan,3
+4,test,Ernest,2,Bahu,3
+4,test,Ernest,3,Jururawat,3
+4,test,Ernest,4,Jari,3
+4,test,Ernest,5,Kaki,3
+4,test,Ernest,6,Kulit,3
+4,test,Ernest,7,Leher,3
+4,test,Ernest,8,Doktor,3
+4,test,Ernest,9,Bibir,3
+4,test,Ernest,10,Gigi,3
+4,test,Ernest,11,Hidung,3
+4,test,Ernest,12,Lidah,3
+4,test,Ernest,13,Mata,3
+4,test,Ernest,14,Mulut,3
+4,test,Ernest,15,Lemah,3
+4,test,Ernest,16,Tulang,3
+4,test,Ernest,17,Sinar - X,3
+4,test,Ernest,18,Tulang Rusuk,3
+4,test,Ernest,19,Darah,3
+4,test,Ernest,20,Jantung,3
+4,test,Ernest,21,Kesakitan,3
+4,test,Ernest,22,Buah Pinggang,3
+4,test,Ernest,23,Asma,3
+4,test,Ernest,24,Batuk,3
+4,test,Ernest,25,Bengkak,3
+4,test,Ernest,26,Gatal-Gatal,3
+4,test,Ernest,27,Muntah,3
+4,test,Ernest,28,Selesema,3
+4,test,Ernest,29,Demam,3
+4,test,Ernest,30,Sakit Kepala,3
+4,test,Ernest,31,Sakit perut,3
+4,test,Ernest,32,Sakit Pinggang,3
+4,test,Ernest,33,Sakit tekak,3
+4,test,Ernest,34,Bedah,3
+4,test,Ernest,35,Kecemasan,3
+4,test,Ernest,36,Krim,3
+4,test,Ernest,37,Pil,3
+4,test,Ernest,38,Mengandung,3
+4,test,Ernest,39,Penat,3
+4,test,Ernest,40,Perut,3
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,1,Badan,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,2,Bahu,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,3,Jururawat,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,4,Jari,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,5,Kaki,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,6,Kulit,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,7,Leher,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,8,Doktor,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,9,Bibir,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,10,Gigi,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,11,Hidung,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,12,Lidah,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,13,Mata,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,14,Mulut,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,15,Lemah,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,16,Tulang,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,17,Sinar - X,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,18,Tulang Rusuk,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,19,Darah,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,20,Jantung,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,21,Kesakitan,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,22,Buah Pinggang,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,23,Asma,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,24,Batuk,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,25,Bengkak,14
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,26,Gatal-Gatal,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,27,Muntah,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,28,Selesema,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,29,Demam,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,30,Sakit Kepala,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,31,Sakit perut,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,32,Sakit Pinggang,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,33,Sakit tekak,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,34,Bedah,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,35,Kecemasan,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,36,Krim,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,37,Pil,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,38,Mengandung,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,39,Penat,15
+5,train,Albert+Amy+Choo+Ernest+Sue_mum,40,Perut,15
+5,val,Sue,1,Badan,3
+5,val,Sue,2,Bahu,3
+5,val,Sue,3,Jururawat,3
+5,val,Sue,4,Jari,3
+5,val,Sue,5,Kaki,3
+5,val,Sue,6,Kulit,3
+5,val,Sue,7,Leher,3
+5,val,Sue,8,Doktor,3
+5,val,Sue,9,Bibir,3
+5,val,Sue,10,Gigi,3
+5,val,Sue,11,Hidung,3
+5,val,Sue,12,Lidah,2
+5,val,Sue,13,Mata,3
+5,val,Sue,14,Mulut,3
+5,val,Sue,15,Lemah,3
+5,val,Sue,16,Tulang,3
+5,val,Sue,17,Sinar - X,3
+5,val,Sue,18,Tulang Rusuk,3
+5,val,Sue,19,Darah,3
+5,val,Sue,20,Jantung,3
+5,val,Sue,21,Kesakitan,3
+5,val,Sue,22,Buah Pinggang,3
+5,val,Sue,23,Asma,3
+5,val,Sue,24,Batuk,3
+5,val,Sue,25,Bengkak,3
+5,val,Sue,26,Gatal-Gatal,3
+5,val,Sue,27,Muntah,3
+5,val,Sue,28,Selesema,3
+5,val,Sue,29,Demam,3
+5,val,Sue,30,Sakit Kepala,3
+5,val,Sue,31,Sakit perut,3
+5,val,Sue,32,Sakit Pinggang,3
+5,val,Sue,33,Sakit tekak,3
+5,val,Sue,34,Bedah,3
+5,val,Sue,35,Kecemasan,3
+5,val,Sue,36,Krim,3
+5,val,Sue,37,Pil,3
+5,val,Sue,38,Mengandung,3
+5,val,Sue,39,Penat,3
+5,val,Sue,40,Perut,3
+5,test,Joel,1,Badan,3
+5,test,Joel,2,Bahu,3
+5,test,Joel,3,Jururawat,3
+5,test,Joel,4,Jari,3
+5,test,Joel,5,Kaki,3
+5,test,Joel,6,Kulit,3
+5,test,Joel,7,Leher,3
+5,test,Joel,8,Doktor,3
+5,test,Joel,9,Bibir,3
+5,test,Joel,10,Gigi,3
+5,test,Joel,11,Hidung,3
+5,test,Joel,12,Lidah,3
+5,test,Joel,13,Mata,3
+5,test,Joel,14,Mulut,3
+5,test,Joel,15,Lemah,3
+5,test,Joel,16,Tulang,3
+5,test,Joel,17,Sinar - X,3
+5,test,Joel,18,Tulang Rusuk,3
+5,test,Joel,19,Darah,3
+5,test,Joel,20,Jantung,3
+5,test,Joel,21,Kesakitan,3
+5,test,Joel,22,Buah Pinggang,3
+5,test,Joel,23,Asma,3
+5,test,Joel,24,Batuk,3
+5,test,Joel,25,Bengkak,3
+5,test,Joel,26,Gatal-Gatal,3
+5,test,Joel,27,Muntah,3
+5,test,Joel,28,Selesema,3
+5,test,Joel,29,Demam,3
+5,test,Joel,30,Sakit Kepala,3
+5,test,Joel,31,Sakit perut,2
+5,test,Joel,32,Sakit Pinggang,3
+5,test,Joel,33,Sakit tekak,3
+5,test,Joel,34,Bedah,3
+5,test,Joel,35,Kecemasan,3
+5,test,Joel,36,Krim,3
+5,test,Joel,37,Pil,3
+5,test,Joel,38,Mengandung,3
+5,test,Joel,39,Penat,3
+5,test,Joel,40,Perut,3
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,1,Badan,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,2,Bahu,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,3,Jururawat,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,4,Jari,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,5,Kaki,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,6,Kulit,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,7,Leher,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,8,Doktor,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,9,Bibir,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,10,Gigi,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,11,Hidung,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,12,Lidah,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,13,Mata,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,14,Mulut,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,15,Lemah,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,16,Tulang,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,17,Sinar - X,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,18,Tulang Rusuk,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,19,Darah,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,20,Jantung,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,21,Kesakitan,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,22,Buah Pinggang,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,23,Asma,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,24,Batuk,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,25,Bengkak,14
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,26,Gatal-Gatal,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,27,Muntah,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,28,Selesema,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,29,Demam,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,30,Sakit Kepala,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,31,Sakit perut,14
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,32,Sakit Pinggang,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,33,Sakit tekak,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,34,Bedah,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,35,Kecemasan,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,36,Krim,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,37,Pil,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,38,Mengandung,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,39,Penat,15
+6,train,Albert+Choo+Ernest+Joel+Sue_mum,40,Perut,15
+6,val,Amy,1,Badan,3
+6,val,Amy,2,Bahu,3
+6,val,Amy,3,Jururawat,3
+6,val,Amy,4,Jari,3
+6,val,Amy,5,Kaki,3
+6,val,Amy,6,Kulit,3
+6,val,Amy,7,Leher,3
+6,val,Amy,8,Doktor,3
+6,val,Amy,9,Bibir,3
+6,val,Amy,10,Gigi,3
+6,val,Amy,11,Hidung,3
+6,val,Amy,12,Lidah,3
+6,val,Amy,13,Mata,3
+6,val,Amy,14,Mulut,3
+6,val,Amy,15,Lemah,3
+6,val,Amy,16,Tulang,3
+6,val,Amy,17,Sinar - X,3
+6,val,Amy,18,Tulang Rusuk,3
+6,val,Amy,19,Darah,3
+6,val,Amy,20,Jantung,3
+6,val,Amy,21,Kesakitan,3
+6,val,Amy,22,Buah Pinggang,3
+6,val,Amy,23,Asma,3
+6,val,Amy,24,Batuk,3
+6,val,Amy,25,Bengkak,3
+6,val,Amy,26,Gatal-Gatal,3
+6,val,Amy,27,Muntah,3
+6,val,Amy,28,Selesema,3
+6,val,Amy,29,Demam,3
+6,val,Amy,30,Sakit Kepala,3
+6,val,Amy,31,Sakit perut,3
+6,val,Amy,32,Sakit Pinggang,3
+6,val,Amy,33,Sakit tekak,3
+6,val,Amy,34,Bedah,3
+6,val,Amy,35,Kecemasan,3
+6,val,Amy,36,Krim,3
+6,val,Amy,37,Pil,3
+6,val,Amy,38,Mengandung,3
+6,val,Amy,39,Penat,3
+6,val,Amy,40,Perut,3
+6,test,Sue,1,Badan,3
+6,test,Sue,2,Bahu,3
+6,test,Sue,3,Jururawat,3
+6,test,Sue,4,Jari,3
+6,test,Sue,5,Kaki,3
+6,test,Sue,6,Kulit,3
+6,test,Sue,7,Leher,3
+6,test,Sue,8,Doktor,3
+6,test,Sue,9,Bibir,3
+6,test,Sue,10,Gigi,3
+6,test,Sue,11,Hidung,3
+6,test,Sue,12,Lidah,2
+6,test,Sue,13,Mata,3
+6,test,Sue,14,Mulut,3
+6,test,Sue,15,Lemah,3
+6,test,Sue,16,Tulang,3
+6,test,Sue,17,Sinar - X,3
+6,test,Sue,18,Tulang Rusuk,3
+6,test,Sue,19,Darah,3
+6,test,Sue,20,Jantung,3
+6,test,Sue,21,Kesakitan,3
+6,test,Sue,22,Buah Pinggang,3
+6,test,Sue,23,Asma,3
+6,test,Sue,24,Batuk,3
+6,test,Sue,25,Bengkak,3
+6,test,Sue,26,Gatal-Gatal,3
+6,test,Sue,27,Muntah,3
+6,test,Sue,28,Selesema,3
+6,test,Sue,29,Demam,3
+6,test,Sue,30,Sakit Kepala,3
+6,test,Sue,31,Sakit perut,3
+6,test,Sue,32,Sakit Pinggang,3
+6,test,Sue,33,Sakit tekak,3
+6,test,Sue,34,Bedah,3
+6,test,Sue,35,Kecemasan,3
+6,test,Sue,36,Krim,3
+6,test,Sue,37,Pil,3
+6,test,Sue,38,Mengandung,3
+6,test,Sue,39,Penat,3
+6,test,Sue,40,Perut,3
+7,train,Albert+Choo+Ernest+Joel+Sue,1,Badan,15
+7,train,Albert+Choo+Ernest+Joel+Sue,2,Bahu,15
+7,train,Albert+Choo+Ernest+Joel+Sue,3,Jururawat,15
+7,train,Albert+Choo+Ernest+Joel+Sue,4,Jari,15
+7,train,Albert+Choo+Ernest+Joel+Sue,5,Kaki,15
+7,train,Albert+Choo+Ernest+Joel+Sue,6,Kulit,15
+7,train,Albert+Choo+Ernest+Joel+Sue,7,Leher,15
+7,train,Albert+Choo+Ernest+Joel+Sue,8,Doktor,15
+7,train,Albert+Choo+Ernest+Joel+Sue,9,Bibir,15
+7,train,Albert+Choo+Ernest+Joel+Sue,10,Gigi,15
+7,train,Albert+Choo+Ernest+Joel+Sue,11,Hidung,15
+7,train,Albert+Choo+Ernest+Joel+Sue,12,Lidah,14
+7,train,Albert+Choo+Ernest+Joel+Sue,13,Mata,15
+7,train,Albert+Choo+Ernest+Joel+Sue,14,Mulut,15
+7,train,Albert+Choo+Ernest+Joel+Sue,15,Lemah,15
+7,train,Albert+Choo+Ernest+Joel+Sue,16,Tulang,15
+7,train,Albert+Choo+Ernest+Joel+Sue,17,Sinar - X,15
+7,train,Albert+Choo+Ernest+Joel+Sue,18,Tulang Rusuk,15
+7,train,Albert+Choo+Ernest+Joel+Sue,19,Darah,15
+7,train,Albert+Choo+Ernest+Joel+Sue,20,Jantung,15
+7,train,Albert+Choo+Ernest+Joel+Sue,21,Kesakitan,15
+7,train,Albert+Choo+Ernest+Joel+Sue,22,Buah Pinggang,15
+7,train,Albert+Choo+Ernest+Joel+Sue,23,Asma,15
+7,train,Albert+Choo+Ernest+Joel+Sue,24,Batuk,15
+7,train,Albert+Choo+Ernest+Joel+Sue,25,Bengkak,15
+7,train,Albert+Choo+Ernest+Joel+Sue,26,Gatal-Gatal,15
+7,train,Albert+Choo+Ernest+Joel+Sue,27,Muntah,15
+7,train,Albert+Choo+Ernest+Joel+Sue,28,Selesema,15
+7,train,Albert+Choo+Ernest+Joel+Sue,29,Demam,15
+7,train,Albert+Choo+Ernest+Joel+Sue,30,Sakit Kepala,15
+7,train,Albert+Choo+Ernest+Joel+Sue,31,Sakit perut,14
+7,train,Albert+Choo+Ernest+Joel+Sue,32,Sakit Pinggang,15
+7,train,Albert+Choo+Ernest+Joel+Sue,33,Sakit tekak,15
+7,train,Albert+Choo+Ernest+Joel+Sue,34,Bedah,15
+7,train,Albert+Choo+Ernest+Joel+Sue,35,Kecemasan,15
+7,train,Albert+Choo+Ernest+Joel+Sue,36,Krim,15
+7,train,Albert+Choo+Ernest+Joel+Sue,37,Pil,15
+7,train,Albert+Choo+Ernest+Joel+Sue,38,Mengandung,15
+7,train,Albert+Choo+Ernest+Joel+Sue,39,Penat,15
+7,train,Albert+Choo+Ernest+Joel+Sue,40,Perut,15
+7,val,Amy,1,Badan,3
+7,val,Amy,2,Bahu,3
+7,val,Amy,3,Jururawat,3
+7,val,Amy,4,Jari,3
+7,val,Amy,5,Kaki,3
+7,val,Amy,6,Kulit,3
+7,val,Amy,7,Leher,3
+7,val,Amy,8,Doktor,3
+7,val,Amy,9,Bibir,3
+7,val,Amy,10,Gigi,3
+7,val,Amy,11,Hidung,3
+7,val,Amy,12,Lidah,3
+7,val,Amy,13,Mata,3
+7,val,Amy,14,Mulut,3
+7,val,Amy,15,Lemah,3
+7,val,Amy,16,Tulang,3
+7,val,Amy,17,Sinar - X,3
+7,val,Amy,18,Tulang Rusuk,3
+7,val,Amy,19,Darah,3
+7,val,Amy,20,Jantung,3
+7,val,Amy,21,Kesakitan,3
+7,val,Amy,22,Buah Pinggang,3
+7,val,Amy,23,Asma,3
+7,val,Amy,24,Batuk,3
+7,val,Amy,25,Bengkak,3
+7,val,Amy,26,Gatal-Gatal,3
+7,val,Amy,27,Muntah,3
+7,val,Amy,28,Selesema,3
+7,val,Amy,29,Demam,3
+7,val,Amy,30,Sakit Kepala,3
+7,val,Amy,31,Sakit perut,3
+7,val,Amy,32,Sakit Pinggang,3
+7,val,Amy,33,Sakit tekak,3
+7,val,Amy,34,Bedah,3
+7,val,Amy,35,Kecemasan,3
+7,val,Amy,36,Krim,3
+7,val,Amy,37,Pil,3
+7,val,Amy,38,Mengandung,3
+7,val,Amy,39,Penat,3
+7,val,Amy,40,Perut,3
+7,test,Sue_mum,1,Badan,3
+7,test,Sue_mum,2,Bahu,3
+7,test,Sue_mum,3,Jururawat,3
+7,test,Sue_mum,4,Jari,3
+7,test,Sue_mum,5,Kaki,3
+7,test,Sue_mum,6,Kulit,3
+7,test,Sue_mum,7,Leher,3
+7,test,Sue_mum,8,Doktor,3
+7,test,Sue_mum,9,Bibir,3
+7,test,Sue_mum,10,Gigi,3
+7,test,Sue_mum,11,Hidung,3
+7,test,Sue_mum,12,Lidah,3
+7,test,Sue_mum,13,Mata,3
+7,test,Sue_mum,14,Mulut,3
+7,test,Sue_mum,15,Lemah,3
+7,test,Sue_mum,16,Tulang,3
+7,test,Sue_mum,17,Sinar - X,3
+7,test,Sue_mum,18,Tulang Rusuk,3
+7,test,Sue_mum,19,Darah,3
+7,test,Sue_mum,20,Jantung,3
+7,test,Sue_mum,21,Kesakitan,3
+7,test,Sue_mum,22,Buah Pinggang,3
+7,test,Sue_mum,23,Asma,3
+7,test,Sue_mum,24,Batuk,3
+7,test,Sue_mum,25,Bengkak,2
+7,test,Sue_mum,26,Gatal-Gatal,3
+7,test,Sue_mum,27,Muntah,3
+7,test,Sue_mum,28,Selesema,3
+7,test,Sue_mum,29,Demam,3
+7,test,Sue_mum,30,Sakit Kepala,3
+7,test,Sue_mum,31,Sakit perut,3
+7,test,Sue_mum,32,Sakit Pinggang,3
+7,test,Sue_mum,33,Sakit tekak,3
+7,test,Sue_mum,34,Bedah,3
+7,test,Sue_mum,35,Kecemasan,3
+7,test,Sue_mum,36,Krim,3
+7,test,Sue_mum,37,Pil,3
+7,test,Sue_mum,38,Mengandung,3
+7,test,Sue_mum,39,Penat,3
+7,test,Sue_mum,40,Perut,3

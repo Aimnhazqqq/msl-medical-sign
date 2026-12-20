@@ -58,3 +58,57 @@ It includes Perut (40) and Sakit perut (31). It was chosen before training any m
   In a test on 8 clips this was about 24% slower per clip than one at a time. Exp 4 must time clips
   one at a time.
 - Sign names were checked by eye on a few frames, not by a BIM signer.
+
+## Phase 2: core pipeline on the 10-sign subset (21 December 2026)
+
+This phase checks that the pipeline works. It is **not** the main result: it has 10 signs, one seed
+and untuned default settings.
+
+### What was run
+- BiLSTM (693,770 parameters) and Transformer with the 1D-CNN stem (466,058 parameters).
+- All 7 leave-one-signer-out rounds, seed 0, 209 clips, the same features (227 per frame), the same
+  augmentation and the same training budget. Guessing would give an accuracy of 0.10.
+- Every run is in `results/runs.csv`. Clips per sign for every round (all 40 signs) are in
+  `results/fold_class_counts.csv`. Each test set here has 3 clips per sign, except 2 for sign 31 of Joel.
+
+### Test macro F1 for each held-out signer
+
+| Model | Amy | Albert | Choo | Ernest | Joel | Sue | Sue_mum | Mean | SD |
+|---|---|---|---|---|---|---|---|---|---|
+| BiLSTM | 0.326 | 0.183 | 0.602 | 0.426 | 0.730 | 0.567 | 0.801 | 0.519 | 0.221 |
+| Transformer (conv1d) | 0.526 | 0.436 | 0.675 | 0.306 | 0.325 | 0.699 | 0.861 | 0.547 | 0.207 |
+
+Mean test accuracy: BiLSTM 0.580 (121 of 209 clips correct), Transformer 0.626 (131 of 209).
+
+### Checks
+- Accuracy on the training clips is 0.73 to 0.98 (BiLSTM) and 0.83 to 1.00 (Transformer). Validation
+  accuracy is 0.60 to 0.93. Both are far above 0.10, so the models do learn.
+- The leakage checks passed in every round, and the tests in `tests/test_pipeline.py` pass.
+- Repeating round 1 with the same seed gave exactly the same results for both models.
+- No clip had to be left out of training for missing hands.
+
+### What we see
+1. **No clear winner.** The Transformer is ahead by 0.028 on average, but the signers differ by about
+   0.21 (SD). It is better for 5 signers and worse for Ernest and Joel.
+2. **Left-handed signers are harder in this run.** Mean macro F1 for Amy and Ernest is 0.376 (BiLSTM)
+   and 0.416 (Transformer), against 0.576 and 0.599 for the five right-handed signers. This is only two
+   people, so it suggests a cause but does not prove it. Ablation 3f (mirroring) will test it.
+3. **Albert is also hard** (0.183 and 0.436), although he is right-handed. His hands are missed most
+   often. The BiLSTM read 18 of his 30 clips as Kecemasan. The reason is not known yet.
+4. **Missing hands go together with errors.** Both hands are missing in 8.3% of the frames of wrong clips
+   against 1.7% of correct clips (BiLSTM), and 6.7% against 3.1% (Transformer). Much of this may come
+   from Albert, so it is not proof that missing hands cause the errors.
+5. **Perut and Sakit perut were not the main problem.** The Transformer mixed them up 4 times. Signs made
+   near the face were confused more:
+
+| Pair | BiLSTM | Transformer |
+|---|---|---|
+| Batuk / Muntah | 9 | 14 |
+| Jururawat / Demam | 13 | 12 |
+| Batuk / Selesema | 13 | 10 |
+
+### Limits
+- With about 30 test clips per signer, one clip changes the accuracy by about 3 points.
+- Validation macro F1 is higher than test macro F1 (0.145 for the BiLSTM, 0.214 for the Transformer),
+  because the best epoch is chosen on the validation signer. Only test scores should be reported.
+- The two models were trained at the same time, so `train_seconds` in these rows must not be used in Exp 4.

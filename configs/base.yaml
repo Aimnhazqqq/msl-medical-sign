@@ -1,0 +1,36 @@
+# Settings shared by every experiment. Each experiment file lists only what it changes.
+paths:
+  metadata: data/metadata.csv
+  extraction_log: data/extraction_log.csv
+  keypoints: data/keypoints
+  results: results
+signs_file: null          # null = all 40 signs, or a file such as configs/subset.yaml
+left_out: []              # signers removed from training (only for the family check)
+features:
+  frames: 32
+  points: hands_body      # or hands_only
+  normalise: true
+  interpolate_gaps: true
+  max_gap: 3
+  use_flags: true
+  use_velocity: false
+  use_z: true
+augment:
+  enabled: true
+  min_crop: 0.8
+  max_drop: 0.1
+  rotation: 15            # degrees
+  scale: 0.1
+  shift: 0.05             # shoulder widths
+  jitter: 0.01            # shoulder widths
+  flip: false
+train:
+  epochs: 200
+  warmup_epochs: 10
+  patience: 30
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.01
+  label_smoothing: 0.1
+  gradient_clip: 1.0
+  threads: 4

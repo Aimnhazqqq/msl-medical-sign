@@ -1,0 +1,3 @@
+# Phase 2: proposed hybrid (1D-CNN stem + Transformer) on the 10-sign subset
+signs_file: configs/subset.yaml
+model: {name: transformer, stem: conv1d, width: 128, heads: 4, feedforward: 256, layers: 2, dropout: 0.2}

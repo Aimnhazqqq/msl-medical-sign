@@ -1,0 +1,107 @@
+{
+  "1": {
+    "train": [
+      "Choo",
+      "Ernest",
+      "Joel",
+      "Sue",
+      "Sue_mum"
+    ],
+    "val": [
+      "Albert"
+    ],
+    "test": [
+      "Amy"
+    ]
+  },
+  "2": {
+    "train": [
+      "Amy",
+      "Ernest",
+      "Joel",
+      "Sue",
+      "Sue_mum"
+    ],
+    "val": [
+      "Choo"
+    ],
+    "test": [
+      "Albert"
+    ]
+  },
+  "3": {
+    "train": [
+      "Amy",
+      "Albert",
+      "Joel",
+      "Sue",
+      "Sue_mum"
+    ],
+    "val": [
+      "Ernest"
+    ],
+    "test": [
+      "Choo"
+    ]
+  },
+  "4": {
+    "train": [
+      "Amy",
+      "Albert",
+      "Choo",
+      "Sue",
+      "Sue_mum"
+    ],
+    "val": [
+      "Joel"
+    ],
+    "test": [
+      "Ernest"
+    ]
+  },
+  "5": {
+    "train": [
+      "Amy",
+      "Albert",
+      "Choo",
+      "Ernest",
+      "Sue_mum"
+    ],
+    "val": [
+      "Sue"
+    ],
+    "test": [
+      "Joel"
+    ]
+  },
+  "6": {
+    "train": [
+      "Albert",
+      "Choo",
+      "Ernest",
+      "Joel",
+      "Sue_mum"
+    ],
+    "val": [
+      "Amy"
+    ],
+    "test": [
+      "Sue"
+    ]
+  },
+  "7": {
+    "train": [
+      "Albert",
+      "Choo",
+      "Ernest",
+      "Joel",
+      "Sue"
+    ],
+    "val": [
+      "Amy"
+    ],
+    "test": [
+      "Sue_mum"
+    ]
+  }
+}
