@@ -1,0 +1,3 @@
+# Exp 1: baseline, all 40 signs
+model: {name: bilstm, hidden: 128, layers: 2, dropout: 0.3}
+train: {learning_rate: [0.001, 0.0005]}

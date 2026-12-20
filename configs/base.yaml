@@ -29,8 +29,8 @@ train:
   warmup_epochs: 10
   patience: 30
   batch_size: 32
-  learning_rate: 0.001
+  learning_rate: 0.001    # a list means: every round picks the best one on its validation signer
   weight_decay: 0.01
   label_smoothing: 0.1
   gradient_clip: 1.0
-  threads: 4
+  threads: 1              # several rounds run side by side, so one thread each

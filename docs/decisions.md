@@ -106,3 +106,21 @@ Each entry gives the date, the decision, the reason and the alternatives conside
 - **Decision:** learning rate 0.001 and all other default settings for both models, without tuning.
 - **Reason:** this phase checks the pipeline. Tuning comes before Exp 1 and uses validation scores only.
 - **Alternative:** 0.0005 for the Transformer, as suggested in the plan. To be compared in Phase 3.
+
+## 2026-12-21: Every round chooses its own learning rate
+- **Decision:** in Exp 1, every model is trained with learning rates 0.001 and 0.0005 in every round. The
+  round keeps the one with the better score on its own validation signer. Only then is the test signer used.
+- **Reason:** each signer is the validation signer of another round. Choosing one learning rate from the
+  average over all rounds would let the test signers influence the choice. All models get the same two
+  learning rates, so the budget is equal.
+- **Alternatives:** one learning rate for all rounds (leaks, see above); no tuning (may favour one model).
+
+## 2026-12-21: Six rounds side by side, one thread each
+- **Decision:** Phase 3 trains 6 rounds at the same time with 1 thread each.
+- **Reason:** measured on all 40 signs, 4, 6 and 8 rounds at once gave 1.12, 1.46 and 1.72 epochs per second.
+  Eight left only 1.3 GB of memory free, so six is the safer choice.
+- **Consequence:** `train_seconds` in these runs is slower than normal. Exp 4 measures training time with
+  nothing else running.
+- **Run log:** the columns `learning_rate`, `threads` and `workers` were added to `results/runs.csv`. The
+  other values of the 14 Phase 2 lines were not changed. Their round 1 was repeated with the new code and
+  gave exactly the same results.

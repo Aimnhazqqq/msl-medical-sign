@@ -1,3 +1,4 @@
 # Phase 2: baseline on the 10-sign subset
 signs_file: configs/subset.yaml
 model: {name: bilstm, hidden: 128, layers: 2, dropout: 0.3}
+train: {threads: 4}
