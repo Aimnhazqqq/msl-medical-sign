@@ -8,7 +8,7 @@ Full background is in `docs/CSC649_MSL_Project_Brief.md`, including the lecturer
 
 ## 1. What we are building
 
-An **isolated-sign recognition benchmark** on the MSL Medical dataset: 40 word-level Malaysian Sign Language (BIM) medical signs, 7 signers, 835 videos.
+An **isolated-sign recognition benchmark** on the MSL Medical dataset: 40 word-level Malaysian Sign Language (BIM) medical signs, 7 signers, 837 videos.
 
 - **Input:** MediaPipe Holistic keypoints (body and both hands).
 - **Main test:** leave-one-signer-out (LOSO). The model is always tested on a person it never saw in training.
@@ -38,16 +38,16 @@ This is a university course project (CSC649 Special Topics in Computer Science, 
 ## 3. Dataset facts (verify each on first run; do not assume)
 
 - **Kaggle:** https://www.kaggle.com/datasets/arkuuu21/msl-medical (CC0, 2023).
-  - Paths seen in a public notebook: `/kaggle/input/msl-medical/msl_medical_train_kaggle_fixed.csv` (676 rows), `/kaggle/input/msl-medical/msl_medical_test_kaggle_fixed.csv` (159 rows), and videos at `/kaggle/input/msl-medical/dataset_2/dataset_2/*.mp4`.
-  - Print the CSV columns and a few rows before relying on any column name.
+  - Paths seen in a public notebook: `/kaggle/input/msl-medical/msl_medical_train_kaggle_fixed.csv` (677 rows), `/kaggle/input/msl-medical/msl_medical_test_kaggle_fixed.csv` (160 rows), and videos at `/kaggle/input/msl-medical/dataset_2/dataset_2/*.mp4`.
+  - The CSV files have **no header row**: the columns are path and label. Read them with `header=None`, or the first clip is lost.
 - **Classes:** 50 in total, 40 word-level signs and 10 sentences. **Use sign numbers 1 to 40 only.** The label is the sign number minus 1. The video folder also contains sentence clips (sign numbers 41 to 50): filter them out.
 - **File names:** `<Signer>_<SignNumber>_<Take>.mp4`, with takes a, b and c.
   - Parse from the right with `rsplit("_", 2)`, because the signer `Sue_mum` contains an underscore.
   - Lower-case the take: at least one file uses an uppercase letter (`Albert_24_C`).
 - **Signers (7):** Amy, Albert, Choo, Ernest, Joel, Sue, Sue_mum. Sue_mum is presumably Sue's mother. Treat her as a separate signer.
-- **Expected size:** 835 clips. 7 signers x 3 takes x 40 signs = 840, so about 5 clips are probably missing. Confirm with the coverage table.
+- **Size (confirmed in Phase 1):** 837 clips. 7 signers x 3 takes x 40 signs = 840, and 3 are missing: `Joel_31_c`, `Sue_12_c` and `Sue_mum_25_c`.
 - **The Kaggle train/test split has the same signers in both parts.** It is signer-dependent and is used only for Exp 2.
-- **Sign names:** read them from the dataset (CSV or folder names). The GitHub repo has no label map. Do not invent names or English translations. Write `data/labels.csv` with the columns `sign_number, label, malay, english` and leave `english` blank for the team to fill. A known confusable pair is *Perut* (stomach) and *Sakit Perut* (stomach ache), if both are among the 40 signs.
+- **Sign names:** all 40 are in `data/labels.csv` (columns `sign_number, label, malay, english`), taken from the dataset's Kaggle page. Do not invent or change names without asking. A known confusable pair is *Perut* (stomach, sign 40) and *Sakit perut* (stomach ache, sign 31).
 - **Ask the user where the data is** (downloaded locally or on Kaggle) before running anything heavy.
 
 ---
@@ -177,7 +177,7 @@ Save the rounds to `results/folds.json` and the clip counts per sign for every r
 | ID | What | Notes |
 |---|---|---|
 | Exp 1 | BiLSTM vs Transformer (`stem=linear`) vs Transformer (`stem=conv1d`), all under LOSO | Same features (227), same budget. 3 seeds if time allows. The core result |
-| Exp 2 | Seen signers (the Kaggle 676/159 split) vs unseen signers (LOSO), for the BiLSTM and the best Transformer | Measures the drop for new people |
+| Exp 2 | Seen signers (the Kaggle 677/160 split) vs unseen signers (LOSO), for the BiLSTM and the best Transformer | Measures the drop for new people |
 | Exp 3a | Proposed model without shoulder normalisation | Ablation |
 | Exp 3b | Without augmentation | Ablation |
 | Exp 3c | `hands_only` vs `hands_body` | Ablation |
@@ -199,7 +199,7 @@ Ablations run on the best model from Exp 1, with seed 0. Say so in the results.
 - Tasks: parse the files, build the coverage table, write `labels.csv`, get the video statistics, and extract the keypoints for all clips.
 - **Choose the starting subset:** about 10 signs with all 7 signers. Include Perut and Sakit Perut if both qualify. Save it in `configs/subset.yaml`.
 - Done when:
-  - `metadata.csv` has 835 rows, or the difference is explained
+  - `metadata.csv` has 837 rows
   - the coverage and missing-clip files exist
   - the extraction log is complete
   - the Phase 1 section of `results/SUMMARY.md` is written
@@ -290,7 +290,7 @@ msl-medical-sign/
     CSC649_MSL_Project_Brief.md   # full background and lecturer requirements
     decisions.md                  # design decisions with reasons
   configs/                        # YAML per experiment, subset.yaml
-  data/                           # gitignored: metadata, labels, keypoints, logs
+  data/                           # gitignored except labels.csv: metadata, keypoints, logs
   src/
     parse_dataset.py
     extract_keypoints.py

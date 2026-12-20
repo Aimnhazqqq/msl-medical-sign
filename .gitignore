@@ -1,5 +1,6 @@
 .venv/
-data/
+data/*
+!data/labels.csv
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

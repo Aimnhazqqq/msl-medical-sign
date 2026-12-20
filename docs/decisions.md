@@ -77,3 +77,10 @@ Each entry gives the date, the decision, the reason and the alternatives conside
 - **Consequence:** each clip takes longer when two run together, so these times are not used for
   Exp 4. Exp 4 will time a sample of clips one at a time.
 - **Alternative:** one clip at a time (about 96 minutes instead of 61, estimated).
+
+## 2026-12-21: Keep labels.csv in Git
+- **Decision:** Git ignores everything in `data/` except `data/labels.csv`.
+- **Reason:** the sign names came from the Kaggle page and were checked by hand, so no script can
+  rebuild them. Teammates and the Flask app need the file. It is also very small.
+- **Alternative:** ignore all of `data/`, as first planned. A new copy of the repository would then have
+  no sign names.

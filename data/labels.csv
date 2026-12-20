@@ -1,0 +1,41 @@
+sign_number,label,malay,english
+1,0,Badan,Body
+2,1,Bahu,Shoulder
+3,2,Jururawat,Nurse
+4,3,Jari,Fingers
+5,4,Kaki,Feet
+6,5,Kulit,Skin
+7,6,Leher,Neck
+8,7,Doktor,Doctor
+9,8,Bibir,Lips
+10,9,Gigi,Teeth
+11,10,Hidung,Nose
+12,11,Lidah,Tongue
+13,12,Mata,Eyes
+14,13,Mulut,Mouth
+15,14,Lemah,Weak
+16,15,Tulang,Bones
+17,16,Sinar - X,X-ray
+18,17,Tulang Rusuk,Rib Cage
+19,18,Darah,Blood
+20,19,Jantung,Heart
+21,20,Kesakitan,Pain
+22,21,Buah Pinggang,Kidney
+23,22,Asma,Asthma
+24,23,Batuk,Cough
+25,24,Bengkak,Swollen
+26,25,Gatal-Gatal,Itchy
+27,26,Muntah,Vomit
+28,27,Selesema,Flu
+29,28,Demam,Fever
+30,29,Sakit Kepala,Headache
+31,30,Sakit perut,Stomach ache
+32,31,Sakit Pinggang,Waist pain
+33,32,Sakit tekak,Sore throat
+34,33,Bedah,Surgery
+35,34,Kecemasan,Emergency
+36,35,Krim,Cream
+37,36,Pil,Pill
+38,37,Mengandung,Pregnant
+39,38,Penat,Tired
+40,39,Perut,Stomach
