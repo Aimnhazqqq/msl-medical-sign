@@ -438,6 +438,31 @@ to the app: three of *Tulang* (bone, sign 16), two of *Lidah* (tongue, sign 12) 
   sign itself; trimming clips to the sign is a likely improvement (not tested). In portrait, the hands
   leave the picture more easily, which probably explains the two warnings.
 
+### New-signer test, second session (21 December 2026)
+The same team member recorded more clips in landscape, with the whole upper body and the resting hands in
+the picture (832 x 464 or 1280 x 720, 60 fps, 2.3 to 4.2 s), and confirmed the sign of each. Run with the
+app's own `recognise()` on the current final model. A 15.6 s clip with no single clean sign was left out.
+
+| Clip | Correct sign | Top 3 from the app | Hands seen | Top 1 / top 3 |
+|---|---|---|---|---|
+| 7 | Hidung (nose) | Mulut 21.2%, **Hidung 19.9%**, Pil 14.7% (not sure) | 100% | no / yes |
+| 8 | Lidah (tongue) | **Lidah 66.6%**, Hidung 6.2%, Mulut 5.5% | 100% | yes / yes |
+| 9 | Kulit (skin) | **Kulit 63.4%**, Tulang 16.1%, Gatal-Gatal 9.9% | 100% | yes / yes |
+| 10 | Kecemasan (emergency) | **Kecemasan 66.1%**, Mengandung 6.5%, Kesakitan 6.3% | 100% | yes / yes |
+| 11 | Hidung (nose) | Sakit tekak 75.9%, Gigi 3.7%, Pil 2.3% | 100% | no / no |
+| 12 | Lidah (tongue) | Sakit tekak 69.3%, Gigi 11.6%, Bibir 4.4% | 100% | no / no |
+
+- Second session: 3 of 6 top 1, 4 of 6 top 3. Both sessions together: **5 of 12 top 1, 9 of 12 top 3**.
+- Signs away from the face (Jantung, Kulit, Kecemasan) were right at 63% or more. Of 6 face-sign clips
+  (Lidah, Hidung), 2 were right at the top. Clips 11 and 12 were wrong with high confidence (Sakit tekak),
+  so the "not sure" rule did not catch them; the final model reads only the hands.
+- "Not sure" flagged 3 of the 12 clips (one right, two with the right sign second); 4 of the 9 plain
+  answers were right.
+- Hands were found in every frame of every second-session clip, against 25% and 36% for the two warned
+  clips of the first session: filming the whole upper body helps.
+- Cropping the bottom 15 to 22% of first-session clips moved the resting hands out of the picture and
+  changed the answers (Jantung became Sakit perut, Lidah became Pil): the whole upper body must be in view.
+
 ### "Not sure" message (21 December 2026)
 - `src/confidence_check.py` reads the saved validation and test predictions of the final setup's LOSO
   runs (7 rounds x 3 seeds; 2,514 validation and 2,511 test clips). Nothing is retrained.
