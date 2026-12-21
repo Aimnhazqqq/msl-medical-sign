@@ -458,3 +458,15 @@ to the app: three of *Tulang* (bone, sign 16), two of *Lidah* (tongue, sign 12) 
   Of the 4 plain answers, 1 is right, so it does not fix the gap for this signer.
 - Outputs: `results/tables/confidence_check.{csv,md}`, `results/tables/confidence_threshold.json`,
   `results/figures/confidence_check.png`. Test: `test_not_sure_threshold_uses_validation_only`.
+
+### Manual test of the full app by a team member (21 December 2026)
+- A team member ran the current app (`python app/app.py`) and uploaded a new phone clip (60 fps, 172
+  frames). The top answer was Mulut at 21.2%, with Hidung 19.9% and Pil 14.7%; extraction took about 11 s
+  and the model about 11 ms.
+- All five checks worked: the "Not sure" box appeared above the top three (21% is below the 0.45
+  threshold); the track record flagged Hidung as a close call; "This one" added the sign to the
+  consultation list; Copy summary put the summary on the clipboard; Print showed only the consultation
+  list; Clear list asked for confirmation and emptied the list.
+- With this, every part of the prototype has been tested at least once.
+- Note: three old copies of the app were still listening on port 5000 at first, and the browser reached
+  the oldest one, so the first upload showed the old page. They were stopped and the app restarted.
