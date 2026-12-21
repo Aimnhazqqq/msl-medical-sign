@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSL Medical sign recognition: demo</title>
+<style>
+  :root { --ink: #191919; --soft: #666666; --line: #e6e6e6; --bar: #257de0; --track: #eef3fb;
+          --warn-bg: #fff4e0; --warn-ink: #7a4b00; --error-bg: #fdeaea; --error-ink: #8a1c1c; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); margin: 0; background: #fafafa; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .sub { color: var(--soft); margin: 0 0 24px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+  form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  button { background: var(--bar); color: #fff; border: 0; border-radius: 6px; padding: 9px 18px; font-size: 1rem; cursor: pointer; }
+  button:disabled { background: #9dc8f7; cursor: wait; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  video { width: 100%; border-radius: 8px; background: #000; }
+  .sign { margin-bottom: 14px; }
+  .sign .name { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .sign .malay { font-weight: 600; }
+  .sign .english { color: var(--soft); }
+  .track { background: var(--track); border-radius: 4px; height: 12px; }
+  .fill { background: var(--bar); border-radius: 4px; height: 12px; }
+  .times { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; color: var(--soft); margin: 0; }
+  .times dd { margin: 0; color: var(--ink); }
+  .warning { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+  .error { background: var(--error-bg); color: var(--error-ink); border-radius: 8px; padding: 10px 14px; }
+  footer { color: var(--soft); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>MSL Medical sign recognition</h1>
+  <p class="sub">Upload a short .mp4 of <strong>one</strong> Malaysian Sign Language medical sign (40 signs). CSC649 group 5C-05.</p>
+
+  <div class="card">
+    <form method="post" enctype="multipart/form-data" onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').textContent = 'Working… (about 5–10 s)';">
+      <input type="file" name="video" accept=".mp4,video/mp4" required>
+      <button type="submit">Recognise sign</button>
+    </form>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  </div>
+
+  {% if result %}
+  <div class="grid">
+    <div class="card">
+      <video src="{{ url_for('uploaded', name=video) }}" controls muted loop autoplay playsinline></video>
+      <p class="sub" style="margin:8px 0 0">{{ original }} · {{ result.frames }} frames at {{ '%.1f' % result.fps }} fps</p>
+    </div>
+    <div class="card">
+      {% if result.warning %}
+      <p class="warning">⚠ Hands were found in only {{ '%.0f' % (100 * result.hand_share) }}% of the frames, so this result is less reliable. Keep both hands in the picture with good light.</p>
+      {% endif %}
+      <h2 style="font-size:1.1rem;margin:0 0 12px">Top 3 signs</h2>
+      {% for sign in result.top %}
+      <div class="sign">
+        <div class="name">
+          <span><span class="malay">{{ sign.malay }}</span> <span class="english">({{ sign.english }})</span></span>
+          <span>{{ '%.1f' % (100 * sign.confidence) }}%</span>
+        </div>
+        <div class="track"><div class="fill" style="width: {{ '%.1f' % (100 * sign.confidence) }}%"></div></div>
+      </div>
+      {% endfor %}
+      <dl class="times">
+        <dt>Keypoint extraction (MediaPipe)</dt><dd>{{ '%.2f' % result.extraction_seconds }} s</dd>
+        <dt>Preprocessing + model</dt><dd>{{ '%.1f' % result.model_ms }} ms</dd>
+        <dt>Frames with a hand</dt><dd>{{ '%.0f' % (100 * result.hand_share) }}%</dd>
+      </dl>
+    </div>
+  </div>
+  {% endif %}
+
+  <footer>
+    An isolated-sign recognition benchmark on the MSL Medical dataset, made for a university course.
+    It is not a clinical or diagnostic tool. Times are measured on this computer's CPU.
+  </footer>
+</main>
+</body>
+</html>

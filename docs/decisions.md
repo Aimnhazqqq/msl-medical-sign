@@ -166,3 +166,23 @@ Each entry gives the date, the decision, the reason and the alternatives conside
   Training time is one round trained alone. MediaPipe is timed on 14 clips, one at a time.
 - **Reason:** the Flask prototype handles one clip at a time on a normal laptop. The training times in
   `runs.csv` come from 6 runs at once, so they are not used for Exp 4.
+
+## 2026-12-21: How the final model is trained
+- **Decision:** keep the LOSO learning-rate schedule (warm-up 10, cosine over 200 epochs) and stop at
+  epoch 66, instead of a schedule that ends at epoch 66.
+- **Reason:** in the LOSO runs, the median best epoch of 66 was reached with this schedule, when the
+  learning rate had not fallen to zero yet. Stopping at the same point repeats those conditions. A
+  schedule squeezed into 66 epochs would anneal fully and was never tested.
+- **Alternative:** cosine over 66 epochs (untested); an ensemble of the 7 LOSO models (7 times slower in
+  the app and harder to explain).
+
+## 2026-12-21: The final model file is kept in git
+- **Decision:** `app/model/final_model.pt` (1.65 MB) is committed. Uploaded clips (`app/uploads/`) are not.
+- **Reason:** the repository is a deliverable, and the demo should run without the 6 GB dataset or
+  retraining. The MediaPipe model file (13.7 MB, Google's) is downloaded with the command in README.md.
+
+## 2026-12-21: When the app shows a missing-hands warning
+- **Decision:** warn if neither hand is detected in at least 50% of the frames, counted on the raw
+  MediaPipe output before gap filling.
+- **Reason:** CLAUDE.md asks for a warning below 50%. Counting before gap filling reports what the camera
+  really showed. Many signs use one hand, so "both hands" would warn far too often.

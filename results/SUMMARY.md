@@ -372,3 +372,41 @@ Phase 1 (2 clips at a time) it was 6.1 s per clip.
 6. **Proposed final model for Phase 4:** the 3h setup (conv1d Transformer, hands only, mirroring),
    trained on all 7 signers for 66 epochs (the median best epoch of its 21 LOSO runs) with learning
    rate 0.0005 (chosen in 12 of the 21 runs).
+
+## Phase 4: final model and prototype
+
+### Final model
+- Setup 3h (conv1d Transformer, hands only, mirroring), trained on all 837 clips of all 7 signers.
+- 66 epochs (median best epoch of the 21 LOSO runs of 3h), learning rate 0.0005 (chosen in 12 of the 21
+  runs), seed 0, same schedule as the LOSO runs (10-epoch warm-up, cosine over 200 epochs), stopped at
+  epoch 66. No early stopping, because no signer is left over for validation.
+- `src/train_final.py --config configs/exp3h_hands_only_flip.yaml --out app/model/final_model.pt`:
+  208 s on 4 threads, 406,568 parameters, 1.65 MB. Training accuracy 0.925: this only shows that
+  training worked. **The expected score on a new signer is the LOSO estimate, 0.635 ± 0.082 macro F1.**
+
+### Prototype (`app/app.py`, Flask 3.1.3)
+- `python app/app.py`, then http://127.0.0.1:5000. Upload one `.mp4`. The page shows the clip, the top 3
+  signs in Malay and English with confidence bars, the MediaPipe time and the model time separately,
+  and a warning if a hand was found in fewer than 50% of the frames.
+- It uses the training code itself: `extract_clip` from `src/extract_keypoints.py` and `clip_to_features`
+  from `src/preprocess.py`. Checked on Ernest_9_c: a fresh extraction in the app gives exactly the
+  cached training keypoints and exactly the same model input.
+
+### Checks (21 December 2026)
+
+| Clip | Correct sign | App's top sign | Confidence | Warning | MediaPipe | Model |
+|---|---|---|---|---|---|---|
+| Amy_31_a | Sakit perut | Sakit perut | 97.1% | no | 5.4 s | 9 ms |
+| Albert_40_b | Perut | Perut | 94.6% | no | 5.8 s | 5 ms |
+| Ernest_9_c | Bibir | Gigi (Bibir 3rd, 19.0%) | 22.5% | no | 5.0 s | 10 ms |
+| Sue_mum_31_a (in the browser) | Sakit perut | Sakit perut | 97.2% | no | 6.8 s | 12 ms |
+| Albert_24_C | Batuk | Batuk | 92.6% | **yes** | | |
+| Albert_35_c | Kecemasan | Kecemasan | 96.6% | no | | |
+
+- A non-.mp4 upload is refused with a message (HTTP 400).
+- **These clips were part of the final model's training data,** so they show that the app works, not how
+  accurate it is. Even so, the face sign Bibir was not recognised, which matches the LOSO finding.
+- The model time in the app (5 to 12 ms) includes preprocessing and the first-call overhead of a web
+  request; Exp 4 measured 1.9 ms for the model alone.
+- **TODO (team):** record one clip per team member, who is not in the dataset, and try it in the app.
+  That is the real "new signer" test that CLAUDE.md asks for.
