@@ -408,5 +408,26 @@ Phase 1 (2 clips at a time) it was 6.1 s per clip.
   accurate it is. Even so, the face sign Bibir was not recognised, which matches the LOSO finding.
 - The model time in the app (5 to 12 ms) includes preprocessing and the first-call overhead of a web
   request; Exp 4 measured 1.9 ms for the model alone.
-- **TODO (team):** record one clip per team member, who is not in the dataset, and try it in the app.
-  That is the real "new signer" test that CLAUDE.md asks for.
+
+### New-signer test (21 December 2026)
+A team member, who is not one of the 7 dataset signers, recorded 3 clips with a phone and uploaded them
+to the app: two of *Tulang* (bone, sign 16) and one of *Jantung* (heart, sign 20). Which bone clip is which
+was inferred from the predictions, because both gave almost the same answer.
+
+| Clip | Correct sign | Top 3 from the app | Hands seen | Correct in top 1 / top 3 |
+|---|---|---|---|---|
+| 1 | Tulang (bone) | Kulit 43.7%, **Tulang 18.9%**, Batuk 14.7% | 36% (warning shown) | no / yes |
+| 2 | Tulang (bone) | Kulit 75.2%, **Tulang 19.0%**, Sakit Kepala 0.4% | 100% | no / yes |
+| 3 | Jantung (heart) | **Jantung 86.1%**, Bahu 5.9%, Sakit Pinggang 0.8% | 100% | yes / yes |
+
+- 1 of 3 correct as the top sign, 3 of 3 in the top 3. Three clips are far too few to estimate accuracy;
+  the LOSO estimate (0.635 macro F1, 0.903 top-5 accuracy) remains the measure.
+- Both bone clips were read as *Kulit* (skin), with *Tulang* second. Kulit / Tulang is one of the most
+  confused pairs in every LOSO experiment (for example 41 confusions for conv1d in Exp 1, 21 for 3h), so
+  the app fails in the same way as the benchmark predicts.
+- The phone clips differ from the dataset: portrait 464 x 832 instead of landscape 1920 x 1080, 60 fps
+  instead of 30, and 6 to 7 s long instead of about 3 s. Preprocessing corrects for the picture shape and
+  frame rate. A longer clip with rest before or after the sign leaves fewer of the 32 frames for the
+  sign itself; trimming clips to the sign is a likely improvement (not tested).
+- In clip 1 a hand was found in only 36% of the frames, probably because the hands left the portrait
+  picture, and the app showed its warning as designed.
