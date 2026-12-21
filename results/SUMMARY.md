@@ -181,3 +181,74 @@ Tables: `results/tables/exp1_*`. Figures: `results/figures/exp1_per_signer_macro
   that is kept is partly luck. This adds to the spread between seeds.
 - `train_seconds` comes from 6 runs at once and includes both learning rates. Exp 4 measures speed alone.
 - The 3 tests above are not corrected for multiple comparisons.
+
+## Phase 3, Exp 3: ablations on the proposed model (seed 0)
+
+### What was run
+- The conv1d Transformer from Exp 1 with one change at a time, all 7 LOSO rounds, seed 0, the same
+  two learning rates and the same budget. 42 runs, no failures (21 December 2026, 06:08 to 08:13,
+  6 at a time; this includes the family check below).
+- The reference is the Exp 1 conv1d run with the same seed (mean test macro F1 0.475). The same model
+  trained with seeds 0, 1 and 2 gives means of 0.475, 0.453 and 0.458, so a change in the mean
+  smaller than about **0.02 is within seed noise**.
+- Commands: `src/train.py --config configs/exp3*.yaml --seeds 0 --workers 6`, then
+  `src/ablation.py --ablations ... --out exp3`. Table: `results/tables/exp3_ablation.md`.
+
+### Test macro F1 per held-out signer
+
+| Setup | Amy | Albert | Choo | Ernest | Joel | Sue | Sue_mum | Mean | Change | Better / worse | p | Val change |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Proposed (conv1d, seed 0) | 0.407 | 0.424 | 0.530 | 0.391 | 0.501 | 0.666 | 0.402 | 0.475 | | | | |
+| 3a no shoulder normalisation | 0.290 | 0.350 | 0.396 | 0.211 | 0.445 | 0.429 | 0.302 | 0.346 | **−0.128** | 0 / 7 | 0.016 | −0.100 |
+| 3b no augmentation | 0.285 | 0.464 | 0.498 | 0.445 | 0.443 | 0.520 | 0.419 | 0.439 | −0.035 | 3 / 4 | 0.375 | −0.031 |
+| 3c hands only (no body) | 0.436 | 0.480 | 0.709 | 0.382 | 0.685 | 0.795 | 0.648 | 0.591 | **+0.116** | 6 / 1 | 0.031 | +0.101 |
+| 3d plus velocity | 0.425 | 0.348 | 0.595 | 0.336 | 0.601 | 0.582 | 0.422 | 0.473 | −0.002 | 4 / 3 | 1.000 | +0.039 |
+| 3e zero-fill only | 0.404 | 0.431 | 0.517 | 0.314 | 0.464 | 0.650 | 0.446 | 0.461 | −0.014 | 2 / 5 | 0.375 | −0.008 |
+| 3f mirroring (flip) | 0.480 | 0.538 | 0.539 | 0.627 | 0.536 | 0.675 | 0.454 | 0.550 | **+0.075** | 7 / 0 | 0.016 | +0.109 |
+
+"Val change" is the change in mean validation macro F1. It is computed without the test signers, so it
+shows whether the validation signers would have pointed the same way.
+
+### What we see
+1. **Shoulder normalisation matters most** (3a: −0.128, worse for all 7 signers). Without it, the
+   model sees where each person stands in the picture and how big they are, which says nothing
+   about the sign.
+2. **Mirroring fixes the left-handed problem** (3f: +0.075, better for all 7 signers). Mean macro F1
+   for the two left-handed signers rises from 0.399 to 0.553 and for the five right-handed signers
+   from 0.505 to 0.548: the gap between them disappears. Ernest gains the most (0.391 to 0.627). This
+   supports the Exp 1 idea that handedness caused part of the errors.
+3. **Leaving out the body points helps** (3c: +0.116, better for 6 of 7 signers), which we did not
+   expect. The hands are still placed relative to the shoulders, so the model still knows where the
+   hands are. A likely reason: the 33 body points (posture, arms, face points) differ from person to
+   person and let the model learn the training signers instead of the signs. This is an explanation,
+   not a proof. The gain is mostly for right-handed signers (0.505 to 0.664); the left-handed ones
+   stay at 0.409. So 3c and 3f seem to fix different problems.
+4. **Augmentation helps a little** (3b: −0.035 without it, but only 4 of 7 signers worse, p = 0.38).
+   Without augmentation, training accuracy rises to 0.98, so the model overfits more.
+5. **Velocity features do nothing for new signers** (3d: −0.002). They helped on the validation
+   signers (+0.039), but not on the test signers. A negative result.
+6. **Interpolation and presence flags make almost no difference** (3e: −0.014, within seed noise). After
+   Phase 1 we know hands are missing in only about 10% of frames, and most gaps are short, so there
+   is little to repair.
+
+### Limits
+- One seed per ablation. 3a, 3c and 3f are far beyond the seed noise and agree with the validation
+  signers. 3b, 3d and 3e are not, so we report them as "no clear effect".
+- Six tests, not corrected for multiple comparisons. With 7 signers the smallest possible p is 0.016.
+- The changes were tested one at a time. Whether 3c and 3f add up has not been tested yet.
+
+## Phase 3, family check (rounds 6 and 7, conv1d, seeds 0 to 2)
+Sue and Sue_mum are presumably daughter and mother. If family members sign alike, having one in
+training could make the other look easier. Each was tested with the other removed from training.
+
+| Test signer | Removed from training | With (mean of 3 seeds) | Without | Change | Change per seed |
+|---|---|---|---|---|---|
+| Sue | Sue_mum | 0.606 | 0.554 | −0.053 | −0.118, +0.055, −0.095 |
+| Sue_mum | Sue | 0.416 | 0.456 | +0.040 | +0.063, +0.021, +0.036 |
+
+- **No consistent family effect.** Sue scores a little lower without her mother, but one of the
+  three seeds goes the other way. Sue_mum scores slightly higher without her daughter.
+- Removing a signer also removes 119 to 120 training clips (598 to 479), so a drop could come from
+  less data rather than from the family link. The two effects cannot be separated with these runs.
+- Conclusion: the family link does not make the 7-signer average look clearly better. Rounds 6 and 7
+  are reported both ways in `results/tables/family_check.md`.

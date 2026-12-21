@@ -1,0 +1,4 @@
+# Family check: round 6 (test Sue) with her mother Sue_mum removed from training. Run with --rounds 6
+model: {name: transformer, stem: conv1d, width: 128, heads: 4, feedforward: 256, layers: 2, dropout: 0.2}
+train: {learning_rate: [0.001, 0.0005]}
+left_out: [Sue_mum]

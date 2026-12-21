@@ -1,0 +1,4 @@
+# Ablation 3e: zero-fill only: no gap interpolation, no hand-presence flags
+model: {name: transformer, stem: conv1d, width: 128, heads: 4, feedforward: 256, layers: 2, dropout: 0.2}
+train: {learning_rate: [0.001, 0.0005]}
+features: {interpolate_gaps: false, use_flags: false}

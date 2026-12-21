@@ -1,0 +1,4 @@
+# Ablation 3b: proposed model without augmentation
+model: {name: transformer, stem: conv1d, width: 128, heads: 4, feedforward: 256, layers: 2, dropout: 0.2}
+train: {learning_rate: [0.001, 0.0005]}
+augment: {enabled: false}
