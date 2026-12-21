@@ -235,7 +235,7 @@ shows whether the validation signers would have pointed the same way.
 - One seed per ablation. 3a, 3c and 3f are far beyond the seed noise and agree with the validation
   signers. 3b, 3d and 3e are not, so we report them as "no clear effect".
 - Six tests, not corrected for multiple comparisons. With 7 signers the smallest possible p is 0.016.
-- The changes were tested one at a time. Whether 3c and 3f add up has not been tested yet.
+- The changes were tested one at a time; 3c and 3f together are tested in 3h below.
 
 ## Phase 3, family check (rounds 6 and 7, conv1d, seeds 0 to 2)
 Sue and Sue_mum are presumably daughter and mother. If family members sign alike, having one in
@@ -252,3 +252,55 @@ training could make the other look easier. Each was tested with the other remove
   less data rather than from the family link. The two effects cannot be separated with these runs.
 - Conclusion: the family link does not make the 7-signer average look clearly better. Rounds 6 and 7
   are reported both ways in `results/tables/family_check.md`.
+
+## Phase 3, extra ablation 3h: hands only + mirroring (seed 0)
+Added after Exp 3 showed that 3c and 3f help different signers. Config `configs/exp3h_hands_only_flip.yaml`,
+7 runs, 21 December 2026, 09:29 to 09:56.
+
+| Setup | Amy | Albert | Choo | Ernest | Joel | Sue | Sue_mum | Mean | Change | Better / worse | p | Val change |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Proposed (conv1d, seed 0) | 0.407 | 0.424 | 0.530 | 0.391 | 0.501 | 0.666 | 0.402 | 0.475 | | | | |
+| 3c hands only | 0.436 | 0.480 | 0.709 | 0.382 | 0.685 | 0.795 | 0.648 | 0.591 | +0.116 | 6 / 1 | 0.031 | +0.101 |
+| 3f mirroring | 0.480 | 0.538 | 0.539 | 0.627 | 0.536 | 0.675 | 0.454 | 0.550 | +0.075 | 7 / 0 | 0.016 | +0.109 |
+| **3h hands only + mirroring** | 0.628 | 0.503 | 0.737 | 0.609 | 0.640 | 0.754 | 0.606 | **0.640** | **+0.165** | 7 / 0 | 0.016 | +0.172 |
+
+- **The two gains mostly add up:** +0.165 against +0.116 and +0.075 alone. Mean accuracy 0.687, top-5
+  accuracy 0.903. Every signer improves, and the validation signers agree (+0.172).
+- Left-handed signers 0.619, right-handed 0.648: the handedness gap is almost gone.
+- Albert gains least (0.503). He has the most missing hands, which neither change addresses.
+- Only seed 0. The setup was found by looking at LOSO test results (the ablations), so 0.640 is a little
+  optimistic as an estimate for new people. The validation signers point the same way, which
+  makes a pure test-set accident unlikely. Seeds 1 and 2 would make it firmer.
+- Median best epoch 73 (range 38 to 148).
+
+## Phase 3, Exp 2: seen signers (Kaggle split) against unseen signers (LOSO)
+
+### What was run
+- The BiLSTM and the conv1d Transformer with exactly the Exp 1 settings, trained on the Kaggle split,
+  where all 7 signers are in both training and test. Seeds 0 to 2, 6 runs, 21 December 2026.
+- The Kaggle split has no validation part. 15% of the Kaggle training clips (stratified by sign, the same
+  clips for every run) were kept aside to choose the learning rate and the epoch: 575 training, 102
+  validation and 160 test clips. The Kaggle test clips are used only once, at the end.
+- Commands: `src/seen_signers.py --config configs/exp1_bilstm.yaml configs/exp1_transformer_conv1d.yaml
+  --seeds 0 1 2 --workers 6`, then `src/seen_vs_unseen.py --models bilstm transformer_conv1d --out exp2`.
+
+### Results (test macro F1)
+
+| Model | Seen signers (Kaggle split, mean of 3 seeds) | Unseen signers (LOSO, mean of 7 signers) | Drop |
+|---|---|---|---|
+| BiLSTM | 0.837 (seed SD 0.015) | 0.380 (signer SD 0.072) | **−0.457** |
+| Transformer (conv1d) | 0.846 (seed SD 0.012) | 0.462 (signer SD 0.085) | **−0.384** |
+
+Accuracy: 0.846 against 0.452 (BiLSTM), 0.854 against 0.523 (Transformer).
+Accuracy per signer: `results/tables/exp2_accuracy_per_signer.md`. Each signer has only 15 to 28 Kaggle
+test clips, so these numbers are rough.
+
+### What we see
+1. **New people are much harder.** Both models lose about 0.4 to 0.46 macro F1 when the signer was not
+   in training. A random clip split like the Kaggle one gives a far too optimistic picture of how a
+   model would work for a new person. This is why LOSO is the main test.
+2. **On seen signers the two models are equal** (0.837 and 0.846). The Transformer's advantage appears
+   only on new signers (0.462 against 0.380), so the difference between the models is about
+   generalising to new people, not about learning the signs.
+3. In the Kaggle split, the other takes of the same sign by the same person are usually in training, so
+   the test clips are close copies of training clips. Training accuracy reaches 0.99 to 1.00.

@@ -1,0 +1,5 @@
+# Extra ablation 3h: 3c and 3f together (hands only + random left-right mirroring). Do the two gains add up?
+model: {name: transformer, stem: conv1d, width: 128, heads: 4, feedforward: 256, layers: 2, dropout: 0.2}
+train: {learning_rate: [0.001, 0.0005]}
+features: {points: hands_only}
+augment: {flip: true}

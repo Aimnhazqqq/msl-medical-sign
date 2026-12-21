@@ -135,3 +135,19 @@ Each entry gives the date, the decision, the reason and the alternatives conside
   also the more even of the two across signers (SD 0.085 against 0.153).
 - **Alternatives:** the linear Transformer (higher test mean, but chosen on test data); running every
   ablation on both Transformers (double the time for a difference that is not significant).
+
+## 2026-12-21: Validation set for Exp 2 (Kaggle split)
+- **Decision:** keep 15% of the Kaggle training clips aside (stratified by sign, `random_state=0`, the same
+  clips for every model and seed) to choose the learning rate and the best epoch. The 160 Kaggle test
+  clips are used only for the final score.
+- **Reason:** the Kaggle split has only train and test. Early stopping on the test clips would make the
+  seen-signer score too high and the comparison with LOSO unfair.
+- **Alternatives:** a fixed number of epochs with no validation (the right number is unknown); one take
+  per sign as validation (3 takes are not always present, and one take per sign gives the same signers anyway).
+
+## 2026-12-21: Extra ablation 3h (hands only + mirroring)
+- **Decision:** test 3c and 3f together, which the plan did not list.
+- **Reason:** they helped different signers (3c the right-handed, 3f the left-handed), so it was unclear
+  whether the gains add up. This decides the configuration of the final model.
+- **Note for the report:** this setup was chosen after looking at LOSO test results, so its LOSO score is
+  slightly optimistic. The validation signers agree with the test signers for 3c, 3f and 3h.
