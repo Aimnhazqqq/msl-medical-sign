@@ -1,0 +1,14 @@
+{
+  "config": "exp3h_hands_only_flip",
+  "target": 0.85,
+  "threshold": 0.45,
+  "validation_clips": 2514,
+  "test_clips": 2511,
+  "test_accuracy_all": 0.686,
+  "test_answered": 0.798,
+  "test_right_when_answered": 0.79,
+  "test_right_when_not_sure": 0.274,
+  "test_in_top3_when_not_sure": 0.562,
+  "calibration_error_val": 0.042,
+  "calibration_error_test": 0.033
+}

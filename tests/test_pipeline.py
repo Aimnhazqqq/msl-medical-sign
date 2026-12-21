@@ -149,6 +149,20 @@ def test_app_track_record():
     assert not demo.confusion_hint(far)["partners"][0]["close"]
 
 
+def test_not_sure_threshold_uses_validation_only():
+    """The "not sure" threshold is chosen on validation signers, and the app uses the saved value."""
+    from confidence_check import choose_threshold, load_predictions
+    table = load_predictions(ROOT / "results")
+    validation = table[table["part"] == "val"]
+    saved = __import__("json").loads((ROOT / "results/tables/confidence_threshold.json").read_text())
+    assert choose_threshold(validation) == saved["threshold"]
+    try:
+        choose_threshold(table[table["part"] == "test"])
+    except ValueError:
+        return
+    raise RuntimeError("A threshold could be chosen on test clips")
+
+
 if __name__ == "__main__":
     for name, test in list(globals().items()):
         if name.startswith("test_"):

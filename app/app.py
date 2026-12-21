@@ -10,10 +10,13 @@ Besides the top 3 signs, the result page shows three things that come from the p
   - a keypoint view: the landmarks MediaPipe found, drawn over the clip, and a timeline of the frames
     in which each hand was found;
   - a consultation list: the user confirms the right sign, and the page collects the confirmed signs
-    for the health worker. The list is kept in the browser only; nothing about it is stored on the server.
+    for the health worker. The list is kept in the browser only; nothing about it is stored on the server;
+  - a "not sure" message when the top sign's probability is below a threshold that was chosen on the
+    validation signers of the LOSO runs (src/confidence_check.py, results/tables/confidence_threshold.json).
 
 Run from the project folder:  python app/app.py   then open http://127.0.0.1:5000
 """
+import json
 import os
 import sys
 import time
@@ -38,6 +41,8 @@ LABELS_PATH = ROOT / "data" / "labels.csv"
 # LOSO test results of the final setup (hands only + mirroring), pooled over 7 unseen signers x 3 seeds
 CONFUSION_PATH = ROOT / "results" / "tables" / "exp3h_exp3h_hands_only_flip_confusion.csv"
 PER_SIGN_PATH = ROOT / "results" / "tables" / "exp3h_exp3h_hands_only_flip_per_sign.csv"
+# "Not sure" threshold, chosen on the validation signers by src/confidence_check.py
+THRESHOLD_PATH = ROOT / "results" / "tables" / "confidence_threshold.json"
 UPLOADS = ROOT / "app" / "uploads"
 HAND_WARNING = 0.5  # warn if a hand is seen in fewer than half of the frames
 PARTNERS = 2  # how many often-confused signs to show for the first answer
@@ -89,6 +94,7 @@ def load_track_record(confusion_path, per_sign_path, partners=PARTNERS):
 MODEL, CONFIG = load_model(MODEL_PATH)
 LABELS = pd.read_csv(LABELS_PATH).set_index("sign_number")
 TRACK_RECORD, AVERAGE_F1 = load_track_record(CONFUSION_PATH, PER_SIGN_PATH)
+CONFIDENCE = json.loads(THRESHOLD_PATH.read_text())  # threshold and what it did on the unseen test signers
 SIGN_LIST = [{"sign_number": int(n), "malay": row.malay, "english": row.english}
              for n, row in LABELS.loc[CONFIG["sign_numbers"]].iterrows()]  # for the "none of these" menu
 torch.set_num_threads(4)
@@ -157,12 +163,14 @@ def recognise(video_path):
             "model_ms": model_ms, "frames": info["frames"], "fps": info["fps"], "hand_share": hands,
             "left_share": info["left_hand_share"], "right_share": info["right_hand_share"],
             "pose_share": info["pose_share"], "warning": hands < HAND_WARNING,
+            "not_sure": top[0]["confidence"] < CONFIDENCE["threshold"],
             "keypoints": keypoints_for_display(keypoints)}
 
 
 def page(status=200, **values):
     """Render the page; the sign list and the average F1 are needed in every view."""
-    return render_template("index.html", signs=SIGN_LIST, average_f1=AVERAGE_F1, **values), status
+    return render_template("index.html", signs=SIGN_LIST, average_f1=AVERAGE_F1,
+                           confidence=CONFIDENCE, **values), status
 
 
 @app.route("/", methods=["GET", "POST"])

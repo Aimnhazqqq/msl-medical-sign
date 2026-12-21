@@ -205,3 +205,18 @@ Each entry gives the date, the decision, the reason and the alternatives conside
 - **Alternatives:** live webcam recognition (out of scope in CLAUDE.md, and high risk this late); accounts
   and a server-side history (would store patient data); changing the prediction using the confusion
   pairs (would mix test results into the model's output, and could not be checked without new data).
+
+## 2026-12-21: A "not sure" message, with the threshold chosen on the validation signers
+- **Decision:** when the top sign's probability is below 0.45, the app still shows the top three but says
+  it is not sure and asks for the sign to be recorded again or confirmed with the patient. 0.45 is the
+  lowest threshold (steps of 0.05) at which plain answers were right at least 85% of the time on the
+  validation signers of the final setup's LOSO runs (`src/confidence_check.py`).
+- **Reason:** the model is wrong on about a third of clips from new people, and its confidence is well
+  calibrated (calibration error 0.03 to 0.04), so a low confidence is a useful sign that the answer may be
+  wrong. On the test signers the unsure answers were right only 27% of the time, against 79% for the rest.
+  Choosing the threshold on validation signers keeps the test signers untouched.
+- **Alternatives:** a fixed 0.5 ("more likely than not"; simple, but not based on our data); choosing the
+  threshold on the test signers (would make the reported numbers optimistic); refusing to show any answer
+  when unsure (hides the top three, which contain the right sign 56% of the time); calibrating the
+  probabilities first with temperature scaling (not needed, since the calibration error is already small).
+- **Note:** the 85% target was not reached on the test signers (79%), which is reported as it is.

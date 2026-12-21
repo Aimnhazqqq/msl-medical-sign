@@ -108,6 +108,9 @@
       {% if result.warning %}
       <p class="warning">⚠ Hands were found in only {{ '%.0f' % (100 * result.hand_share) }}% of the frames, so this result is less reliable. Keep both hands in the picture with good light.</p>
       {% endif %}
+      {% if result.not_sure %}
+      <p class="warning not-sure"><strong>Not sure.</strong> The top sign is only {{ '%.0f' % (100 * result.top[0].confidence) }}% likely, below the {{ '%.0f' % (100 * confidence.threshold) }}% the app needs to answer plainly. On people the model had never seen, answers this unsure were right only {{ '%.0f' % (100 * confidence.test_right_when_not_sure) }}% of the time, and the right sign was in the top three {{ '%.0f' % (100 * confidence.test_in_top3_when_not_sure) }}% of the time. Record the sign again, or ask the patient which of the three is meant.</p>
+      {% endif %}
       <h2>Top 3 signs</h2>
       {% for sign in result.top %}
       <div class="sign">

@@ -437,3 +437,24 @@ to the app: three of *Tulang* (bone, sign 16), two of *Lidah* (tongue, sign 12) 
   frame rate. A longer clip with rest before or after the sign leaves fewer of the 32 frames for the
   sign itself; trimming clips to the sign is a likely improvement (not tested). In portrait, the hands
   leave the picture more easily, which probably explains the two warnings.
+
+### "Not sure" message (21 December 2026)
+- `src/confidence_check.py` reads the saved validation and test predictions of the final setup's LOSO
+  runs (7 rounds x 3 seeds; 2,514 validation and 2,511 test clips). Nothing is retrained.
+- Rule: the app answers plainly only if the top sign's probability is at least a threshold. The threshold
+  is the lowest value (steps of 0.05) at which plain answers are right at least 85% of the time on the
+  **validation** signers: **0.45**. The test signers are used only to report the result.
+- On the unseen test signers at 0.45: 79.8% of clips are answered plainly and 79.0% of those are right
+  (68.6% for all clips). The "not sure" clips are right 27.4% of the time, and the right sign is in their
+  top three 56.2% of the time.
+- The 85% target is **not** reached on the test signers (79%): the validation signers are easier than
+  the test signers (accuracy 76% against 69%). We report this rather than move the threshold, because
+  changing it after looking at the test signers would be tuning on them.
+- The model's confidence is already well calibrated: expected calibration error 0.042 (validation) and
+  0.033 (test).
+- Caveat: the threshold comes from the LOSO models; the final model is trained on all 7 signers and may be
+  somewhat more confident on new people.
+- On the 6 phone clips of the new-signer test, the rule flags 2 clips as not sure (one wrong, one right).
+  Of the 4 plain answers, 1 is right, so it does not fix the gap for this signer.
+- Outputs: `results/tables/confidence_check.{csv,md}`, `results/tables/confidence_threshold.json`,
+  `results/figures/confidence_check.png`. Test: `test_not_sure_threshold_uses_validation_only`.

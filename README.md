@@ -54,6 +54,8 @@ Open http://127.0.0.1:5000, upload a short `.mp4` of one sign, and the page show
   browser only; nothing is stored on the server)
 - the time for MediaPipe extraction and for the model, shown separately
 - a warning if hands were found in fewer than 50% of the frames
+- a "not sure" message when the top sign is less than 45% likely; the threshold was chosen on the
+  validation signers by `src/confidence_check.py` and is read from `results/tables/confidence_threshold.json`
 
 The track record is read at start-up from `results/tables/exp3h_exp3h_hands_only_flip_confusion.csv`
 and `..._per_sign.csv` (the final setup's LOSO results). If port 5000 is busy, set another one first,
