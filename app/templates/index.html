@@ -6,30 +6,71 @@
 <title>MSL Medical sign recognition: demo</title>
 <style>
   :root { --ink: #191919; --soft: #666666; --line: #e6e6e6; --bar: #257de0; --track: #eef3fb;
-          --warn-bg: #fff4e0; --warn-ink: #7a4b00; --error-bg: #fdeaea; --error-ink: #8a1c1c; }
+          --left: #257de0; --right: #f47230; --missing: #e6e6e6;
+          --warn-bg: #fff4e0; --warn-ink: #7a4b00; --error-bg: #fdeaea; --error-ink: #8a1c1c;
+          --note-bg: #f4f6f8; --ok: #1d7a4f; }
   * { box-sizing: border-box; }
   body { font-family: system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); margin: 0; background: #fafafa; }
-  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 48px; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; }
   h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  h2 { font-size: 1.1rem; margin: 0 0 12px; }
   .sub { color: var(--soft); margin: 0 0 24px; }
+  .small { color: var(--soft); font-size: 0.85rem; margin: 8px 0 0; }
   .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
   form { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   button { background: var(--bar); color: #fff; border: 0; border-radius: 6px; padding: 9px 18px; font-size: 1rem; cursor: pointer; }
   button:disabled { background: #9dc8f7; cursor: wait; }
+  button.quiet { background: #fff; color: var(--ink); border: 1px solid #c9c9c9; padding: 6px 12px; font-size: 0.9rem; }
+  button.quiet:hover { border-color: var(--bar); }
+  button.pick { padding: 4px 10px; font-size: 0.85rem; }
+  button.pick.chosen { background: var(--ok); }
+  select { font-size: 0.95rem; padding: 5px; border-radius: 6px; border: 1px solid #c9c9c9; max-width: 100%; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
-  video { width: 100%; border-radius: 8px; background: #000; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+  /* Clip with the keypoint overlay */
+  .stage { position: relative; }
+  video { width: 100%; max-height: 460px; display: block; border-radius: 8px; background: #000; object-fit: contain; }
+  canvas.overlay { position: absolute; left: 0; top: 0; pointer-events: none; }
+  .toggle { display: flex; align-items: center; gap: 6px; margin: 10px 0 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.85rem; color: var(--soft); margin: 8px 0 6px; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  canvas.timeline { width: 100%; height: 36px; display: block; cursor: pointer; }
+
+  /* Top 3 */
   .sign { margin-bottom: 14px; }
-  .sign .name { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .sign .name { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
   .sign .malay { font-weight: 600; }
   .sign .english { color: var(--soft); }
+  .sign .right { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .badge { font-size: 0.75rem; border-radius: 10px; padding: 1px 7px; background: var(--note-bg); color: var(--soft); }
+  .badge.weak { background: var(--warn-bg); color: var(--warn-ink); }
   .track { background: var(--track); border-radius: 4px; height: 12px; }
   .fill { background: var(--bar); border-radius: 4px; height: 12px; }
+  .hint { border-radius: 8px; padding: 10px 14px; margin: 4px 0 14px; background: var(--note-bg); }
+  .hint.weak { background: var(--warn-bg); color: var(--warn-ink); }
+  .hint p { margin: 0 0 6px; }
+  .hint p:last-child { margin-bottom: 0; }
+  .other { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 16px; }
   .times { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; color: var(--soft); margin: 0; }
   .times dd { margin: 0; color: var(--ink); }
   .warning { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
   .error { background: var(--error-bg); color: var(--error-ink); border-radius: 8px; padding: 10px 14px; }
+
+  /* Consultation list */
+  #consultation ol { margin: 0 0 12px; padding-left: 22px; }
+  #consultation li { margin-bottom: 6px; }
+  #consultation li .meta { color: var(--soft); font-size: 0.85rem; }
+  #consultation li button { margin-left: 6px; padding: 0 7px; font-size: 0.8rem; }
+  .summary { background: var(--note-bg); border-radius: 8px; padding: 10px 14px; margin: 0 0 10px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
   footer { color: var(--soft); font-size: 0.85rem; }
+  @media print {
+    body { background: #fff; }
+    main > *:not(#consultation) { display: none !important; }
+    #consultation { border: 0; padding: 0; }
+    .no-print { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -48,23 +89,67 @@
   {% if result %}
   <div class="grid">
     <div class="card">
-      <video src="{{ url_for('uploaded', name=video) }}" controls muted loop autoplay playsinline></video>
-      <p class="sub" style="margin:8px 0 0">{{ original }} · {{ result.frames }} frames at {{ '%.1f' % result.fps }} fps</p>
+      <div class="stage">
+        <video id="clip" src="{{ url_for('uploaded', name=video) }}" controls muted loop autoplay playsinline></video>
+        <canvas id="overlay" class="overlay"></canvas>
+      </div>
+      <label class="toggle"><input type="checkbox" id="show-keypoints" checked> Show the keypoints MediaPipe found</label>
+      <div class="legend">
+        <span><span class="swatch" style="background: var(--left)"></span>Left hand: {{ '%.0f' % (100 * result.left_share) }}% of frames</span>
+        <span><span class="swatch" style="background: var(--right)"></span>Right hand: {{ '%.0f' % (100 * result.right_share) }}% of frames</span>
+        <span><span class="swatch" style="background: #9a9a9a"></span>Body</span>
+      </div>
+      <canvas id="timeline" class="timeline" title="Click to jump to a frame"></canvas>
+      <p class="small">Timeline: each column is one frame; grey means the hand was not found. The model reads only the hand points, placed relative to the shoulders; the body points are used to find the shoulders.</p>
+      <p class="small">{{ original }} · {{ result.frames }} frames at {{ '%.1f' % result.fps }} fps</p>
     </div>
+
     <div class="card">
       {% if result.warning %}
       <p class="warning">⚠ Hands were found in only {{ '%.0f' % (100 * result.hand_share) }}% of the frames, so this result is less reliable. Keep both hands in the picture with good light.</p>
       {% endif %}
-      <h2 style="font-size:1.1rem;margin:0 0 12px">Top 3 signs</h2>
+      <h2>Top 3 signs</h2>
       {% for sign in result.top %}
       <div class="sign">
         <div class="name">
           <span><span class="malay">{{ sign.malay }}</span> <span class="english">({{ sign.english }})</span></span>
-          <span>{{ '%.1f' % (100 * sign.confidence) }}%</span>
+          <span class="right">
+            <span class="badge{% if sign.weak %} weak{% endif %}" title="F1 on unseen signers in our tests (1 = always right)">F1 {{ '%.2f' % sign.f1 }}</span>
+            {{ '%.1f' % (100 * sign.confidence) }}%
+            <button type="button" class="pick" data-rank="{{ sign.rank }}" data-sign="{{ sign.sign_number }}">This one</button>
+          </span>
         </div>
         <div class="track"><div class="fill" style="width: {{ '%.1f' % (100 * sign.confidence) }}%"></div></div>
       </div>
       {% endfor %}
+
+      {% set first = result.top[0] %}
+      <div class="hint{% if result.hint.weak %} weak{% endif %}">
+        {% if result.hint.weak %}
+        <p><strong>Check this answer.</strong> On people the model had never seen, {{ first.malay }} was recognised with an F1 of {{ '%.2f' % result.hint.f1 }}, below the average of {{ '%.2f' % average_f1 }} over all 40 signs.</p>
+        {% else %}
+        <p><strong>Track record.</strong> On people the model had never seen, {{ first.malay }} was recognised with an F1 of {{ '%.2f' % result.hint.f1 }} (average over all 40 signs: {{ '%.2f' % average_f1 }}).</p>
+        {% endif %}
+        {% if result.hint.partners %}
+        <p>It was most often confused with
+          {% for partner in result.hint.partners %}{% if not loop.first %}{% if loop.last %} and {% else %}, {% endif %}{% endif %}<strong>{{ partner.malay }}</strong> ({{ partner.english }}, {{ partner.times }} times){% endfor %}.
+          {% for partner in result.hint.partners if partner.close %}{% if loop.first %}{{ partner.malay }} is also a likely answer for this clip, so ask which one is meant.{% endif %}{% endfor %}
+        </p>
+        {% else %}
+        <p>It was never confused with another sign in our tests.</p>
+        {% endif %}
+        <p class="small">From the leave-one-signer-out tests of the final setup: 7 unseen signers × 3 seeds, about 63 test clips per sign.</p>
+      </div>
+
+      <div class="other no-print">
+        <label for="other-sign">None of these?</label>
+        <select id="other-sign">
+          <option value="">Choose the right sign…</option>
+          {% for sign in signs %}<option value="{{ sign.sign_number }}">{{ sign.malay }} ({{ sign.english }})</option>{% endfor %}
+        </select>
+        <button type="button" class="quiet" id="add-other">Add</button>
+      </div>
+
       <dl class="times">
         <dt>Keypoint extraction (MediaPipe)</dt><dd>{{ '%.2f' % result.extraction_seconds }} s</dd>
         <dt>Preprocessing + model</dt><dd>{{ '%.1f' % result.model_ms }} ms</dd>
@@ -74,10 +159,199 @@
   </div>
   {% endif %}
 
+  <div class="card" id="consultation">
+    <h2>Consultation list</h2>
+    <p class="small no-print" style="margin:0 0 12px">After each clip, press <em>This one</em> on the right sign (or choose it under <em>None of these?</em>). The list is kept in this browser only; nothing is saved on the server.</p>
+    <p id="empty" class="small">No signs confirmed yet.</p>
+    <ol id="entries"></ol>
+    <p class="summary" id="summary" hidden></p>
+    <p class="small" id="first-guess" style="margin-bottom:12px" hidden></p>
+    <div class="actions no-print" id="list-actions" hidden>
+      <button type="button" class="quiet" id="copy">Copy summary</button>
+      <button type="button" class="quiet" id="print">Print</button>
+      <button type="button" class="quiet" id="clear">Clear list</button>
+    </div>
+  </div>
+
   <footer>
     An isolated-sign recognition benchmark on the MSL Medical dataset, made for a university course.
     It is not a clinical or diagnostic tool. Times are measured on this computer's CPU.
   </footer>
 </main>
+
+<script>
+// ---------- Data from the server ----------
+const SIGNS = {{ signs|tojson }};
+{% if result %}
+const RESULT = {{ {"clip": video, "fps": result.fps, "top": result.top, "keypoints": result.keypoints}|tojson }};
+{% else %}
+const RESULT = null;
+{% endif %}
+
+// ---------- Consultation list (kept in the browser's localStorage) ----------
+const STORE = "mslConsultationList";
+const loadEntries = () => JSON.parse(localStorage.getItem(STORE) || "[]");
+const saveEntries = (entries) => localStorage.setItem(STORE, JSON.stringify(entries));
+
+function confirmSign(signNumber, rank) {
+  // One entry per clip: choosing again for the same clip replaces the earlier choice.
+  const sign = SIGNS.find((s) => s.sign_number === signNumber);
+  const entries = loadEntries().filter((e) => e.clip !== RESULT.clip);
+  entries.push({ clip: RESULT.clip, sign_number: sign.sign_number, malay: sign.malay, english: sign.english,
+                 rank: rank, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+  saveEntries(entries);
+  showEntries();
+}
+
+function rankText(rank) {
+  return rank === 0 ? "chosen by hand" : `model's choice no. ${rank}`;
+}
+
+function showEntries() {
+  const entries = loadEntries();
+  const list = document.getElementById("entries");
+  list.innerHTML = "";
+  entries.forEach((entry, i) => {
+    const item = document.createElement("li");
+    item.innerHTML = `<strong></strong> (<span></span>) <span class="meta"></span>`;
+    item.children[0].textContent = entry.malay;
+    item.children[1].textContent = entry.english;
+    item.children[2].textContent = `· ${entry.time} · ${rankText(entry.rank)}`;
+    const remove = document.createElement("button");
+    remove.type = "button"; remove.className = "quiet no-print"; remove.textContent = "✕"; remove.title = "Remove";
+    remove.onclick = () => { const kept = loadEntries(); kept.splice(i, 1); saveEntries(kept); showEntries(); };
+    item.appendChild(remove);
+    list.appendChild(item);
+  });
+  const any = entries.length > 0;
+  document.getElementById("empty").hidden = any;
+  document.getElementById("summary").hidden = !any;
+  document.getElementById("first-guess").hidden = !any;
+  document.getElementById("list-actions").hidden = !any;
+  if (any) {
+    document.getElementById("summary").textContent = summaryText(entries);
+    const first = entries.filter((e) => e.rank === 1).length;
+    const inTop = entries.filter((e) => e.rank >= 1).length;
+    document.getElementById("first-guess").textContent =
+      `The model's first choice was right for ${first} of ${entries.length} confirmed clips; ` +
+      `the right sign was in its top three for ${inTop} of ${entries.length}.`;
+  }
+  // Mark the button that was chosen for the clip on screen.
+  const current = RESULT && entries.find((e) => e.clip === RESULT.clip);
+  document.querySelectorAll("button.pick").forEach((button) => {
+    const chosen = current && Number(button.dataset.sign) === current.sign_number;
+    button.classList.toggle("chosen", Boolean(chosen));
+    button.textContent = chosen ? "✓ Added" : "This one";
+  });
+}
+
+function summaryText(entries) {
+  const signs = entries.map((e) => `${e.malay} (${e.english.toLowerCase()})`);
+  return `Signs confirmed with the patient, in order: ${signs.join(", ")}.`;
+}
+
+document.querySelectorAll("button.pick").forEach((button) => {
+  button.onclick = () => confirmSign(Number(button.dataset.sign), Number(button.dataset.rank));
+});
+const addOther = document.getElementById("add-other");
+if (addOther) {
+  addOther.onclick = () => {
+    const value = Number(document.getElementById("other-sign").value);
+    if (!value) return;
+    const inTop = RESULT.top.find((s) => s.sign_number === value);
+    confirmSign(value, inTop ? inTop.rank : 0);
+  };
+}
+document.getElementById("copy").onclick = async () => {
+  await navigator.clipboard.writeText(summaryText(loadEntries()));
+  document.getElementById("copy").textContent = "Copied";
+  setTimeout(() => { document.getElementById("copy").textContent = "Copy summary"; }, 1500);
+};
+document.getElementById("print").onclick = () => window.print();
+document.getElementById("clear").onclick = () => {
+  if (window.confirm("Remove every sign from the consultation list?")) { saveEntries([]); showEntries(); }
+};
+showEntries();
+
+// ---------- Keypoint view: landmarks over the clip, and a hand timeline ----------
+if (RESULT) {
+  const HAND_LINES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],
+                      [9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+  const BODY_LINES = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],
+                      [0,1],[1,2],[2,3],[3,7],[0,4],[4,5],[5,6],[6,8],[9,10]];  // upper body and face
+  const css = getComputedStyle(document.documentElement);
+  const COLOUR = { left: css.getPropertyValue("--left").trim(), right: css.getPropertyValue("--right").trim(),
+                   body: "#9a9a9a", missing: css.getPropertyValue("--missing").trim(), ink: "#191919" };
+  const video = document.getElementById("clip");
+  const overlay = document.getElementById("overlay");
+  const timeline = document.getElementById("timeline");
+  const toggle = document.getElementById("show-keypoints");
+  const frames = RESULT.keypoints;
+
+  const frameAt = (seconds) => Math.min(frames.length - 1, Math.max(0, Math.floor(seconds * RESULT.fps)));
+
+  function fitCanvas(canvas, width, height) {
+    // Draw at the screen's pixel density so lines stay sharp.
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    canvas.style.width = width + "px"; canvas.style.height = height + "px";
+    const context = canvas.getContext("2d");
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    return context;
+  }
+
+  function drawPart(context, points, lines, colour, box, width, dot) {
+    const at = (p) => [box.x + p[0] * box.w, box.y + p[1] * box.h];
+    context.strokeStyle = colour; context.fillStyle = colour; context.lineWidth = width;
+    for (const [a, b] of lines) {
+      const [x1, y1] = at(points[a]); const [x2, y2] = at(points[b]);
+      context.beginPath(); context.moveTo(x1, y1); context.lineTo(x2, y2); context.stroke();
+    }
+    for (const p of points) {
+      const [x, y] = at(p);
+      context.beginPath(); context.arc(x, y, dot, 0, 2 * Math.PI); context.fill();
+    }
+  }
+
+  function drawOverlay() {
+    const context = fitCanvas(overlay, video.clientWidth, video.clientHeight);
+    if (!toggle.checked || !video.videoWidth) return;
+    // The picture is letterboxed inside the video element (object-fit: contain): find where it sits.
+    const scale = Math.min(video.clientWidth / video.videoWidth, video.clientHeight / video.videoHeight);
+    const box = { w: video.videoWidth * scale, h: video.videoHeight * scale };
+    box.x = (video.clientWidth - box.w) / 2; box.y = (video.clientHeight - box.h) / 2;
+    const frame = frames[frameAt(video.currentTime)];
+    if (frame.pose) drawPart(context, frame.pose.slice(0, 25), BODY_LINES, COLOUR.body, box, 1.5, 2);
+    if (frame.left) drawPart(context, frame.left, HAND_LINES, COLOUR.left, box, 2, 2.5);
+    if (frame.right) drawPart(context, frame.right, HAND_LINES, COLOUR.right, box, 2, 2.5);
+  }
+
+  function drawTimeline() {
+    const width = timeline.clientWidth, height = 36;
+    const context = fitCanvas(timeline, width, height);
+    const column = width / frames.length;
+    const rows = [["left", 2], ["right", 19]];  // two rows of 15 px: left hand, then right hand
+    frames.forEach((frame, i) => {
+      for (const [hand, y] of rows) {
+        context.fillStyle = frame[hand] ? COLOUR[hand] : COLOUR.missing;
+        context.fillRect(i * column, y, Math.max(column, 1), 15);
+      }
+    });
+    const x = (frameAt(video.currentTime) + 0.5) * column;  // where the clip is now
+    context.fillStyle = COLOUR.ink; context.fillRect(x - 1, 0, 2, height);
+  }
+
+  function redraw() { drawOverlay(); drawTimeline(); }
+  function loop() { redraw(); requestAnimationFrame(loop); }
+  timeline.onclick = (event) => {
+    const share = (event.clientX - timeline.getBoundingClientRect().left) / timeline.clientWidth;
+    video.currentTime = share * frames.length / RESULT.fps;
+  };
+  toggle.onchange = redraw;
+  video.addEventListener("loadedmetadata", redraw);
+  window.addEventListener("resize", redraw);
+  requestAnimationFrame(loop);
+}
+</script>
 </body>
 </html>

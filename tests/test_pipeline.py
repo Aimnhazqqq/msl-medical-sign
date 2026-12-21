@@ -132,6 +132,23 @@ def test_metrics():
     assert pairs.iloc[0].tolist() == ["a", "b", 2, 1, 3]
 
 
+def test_app_track_record():
+    """The app's track record must agree with the evaluation code's own most-confused pairs."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("demo_app", ROOT / "app" / "app.py")
+    demo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(demo)  # loads the final model and the LOSO result tables
+    pairs = pd.read_csv(ROOT / "results/tables/exp3h_exp3h_hands_only_flip_confused_pairs.csv")
+    top = pairs.iloc[0]  # Hidung (11) and Lidah (12), 27 confusions
+    first, second = demo.sign_number(top.sign_a), demo.sign_number(top.sign_b)
+    assert (second, int(top.total)) in demo.TRACK_RECORD[first]["partners"]
+    # A close call needs the confused sign in the top 3 with at least half the first answer's confidence.
+    near = [{"sign_number": first, "confidence": 0.40}, {"sign_number": second, "confidence": 0.25}]
+    far = [{"sign_number": first, "confidence": 0.90}, {"sign_number": second, "confidence": 0.05}]
+    assert demo.confusion_hint(near)["partners"][0]["close"]
+    assert not demo.confusion_hint(far)["partners"][0]["close"]
+
+
 if __name__ == "__main__":
     for name, test in list(globals().items()):
         if name.startswith("test_"):

@@ -186,3 +186,22 @@ Each entry gives the date, the decision, the reason and the alternatives conside
   MediaPipe output before gap filling.
 - **Reason:** CLAUDE.md asks for a warning below 50%. Counting before gap filling reports what the camera
   really showed. Many signs use one hand, so "both hands" would warn far too often.
+
+## 2026-12-21: Three prototype features based on the results
+- **Decision:** the result page also shows (1) a track record for the first answer: its F1 on unseen
+  signers and the signs it was most often confused with, from the final setup's LOSO results, with a
+  prompt to check when one of those signs is also a likely answer; (2) the MediaPipe keypoints drawn over
+  the clip, with a timeline of the frames in which each hand was found; (3) a consultation list of the
+  signs the user confirms.
+- **Reason:** each feature comes from a finding, not from appearance. Errors are concentrated in a few
+  signs and pairs (mainly face signs), missed hands are the second main cause of errors, and the tool is
+  meant to suggest, not decide, so the user confirms the sign. It also sets the prototype apart from
+  existing products: none of the recognition products we found says how far to trust an answer.
+- **Details:** the track record is only displayed and never changes the prediction. A confused sign counts
+  as a close call when it is in the top 3 with at least half the first answer's confidence, so a sign far
+  behind (1% against 95%) does not trigger the prompt. A sign is "weaker than average" when its F1 is below
+  the mean over the 40 signs (0.677). The consultation list is kept in the browser's localStorage, so no
+  patient information is stored on the server.
+- **Alternatives:** live webcam recognition (out of scope in CLAUDE.md, and high risk this late); accounts
+  and a server-side history (would store patient data); changing the prediction using the confusion
+  pairs (would mix test results into the model's output, and could not be checked without new data).

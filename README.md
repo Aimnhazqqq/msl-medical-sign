@@ -46,10 +46,18 @@ setup above, not the dataset.
 ```
 
 Open http://127.0.0.1:5000, upload a short `.mp4` of one sign, and the page shows:
-- the clip
-- the 3 most likely signs in Malay and English, with confidence bars
+- the clip, with the keypoints MediaPipe found drawn over it and a timeline of the frames with each hand
+- the 3 most likely signs in Malay and English, with confidence bars and each sign's F1 on unseen signers
+- a track record for the first answer: its F1 in the LOSO tests, the signs it was most often confused with,
+  and a prompt to check with the patient when one of those signs is also a likely answer
+- a consultation list of the signs the user confirms, with a summary to copy or print (kept in the
+  browser only; nothing is stored on the server)
 - the time for MediaPipe extraction and for the model, shown separately
 - a warning if hands were found in fewer than 50% of the frames
+
+The track record is read at start-up from `results/tables/exp3h_exp3h_hands_only_flip_confusion.csv`
+and `..._per_sign.csv` (the final setup's LOSO results). If port 5000 is busy, set another one first,
+for example `$env:PORT = "5050"` in PowerShell.
 
 Expect about 5 to 10 seconds per clip on a laptop CPU; almost all of it is MediaPipe.
 
