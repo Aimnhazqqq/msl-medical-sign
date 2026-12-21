@@ -53,7 +53,9 @@ def measure_model(name, runs, results, threads):
         trained = run_round(config, 1, 0)
     return {"config": name, "parameters": count_parameters(model), "file_mb": round(path.stat().st_size / 1e6, 2),
             "preprocess_ms": round(median_ms(prepare), 2), "model_ms": round(model_ms, 2), "threads": threads,
-            "train_seconds_round_1": trained["train_seconds"]}
+            "train_seconds_round_1": trained["train_seconds"],
+            "learning_rates_tried": len(config["train"]["learning_rate"]) if isinstance(config["train"]["learning_rate"], list) else 1,
+            "epochs_round_1": trained["epochs_run"]}
 
 
 def measure_extraction(raw_dir, model_path, clips_per_signer=2):
@@ -75,7 +77,11 @@ def main():
     parser.add_argument("--results", type=Path, default=Path("results"))
     args = parser.parse_args()
     runs = pd.read_csv(args.results / "runs.csv")
-    models = pd.DataFrame([measure_model(c, runs, args.results, args.threads) for c in args.configs])
+    rows = []
+    for name in args.configs:
+        rows.append(measure_model(name, runs, args.results, args.threads))
+        print(rows[-1], flush=True)
+    models = pd.DataFrame(rows)
     extraction = measure_extraction(args.raw, args.landmarker)
     save_table(models, args.results / "tables" / "exp4_models")
     save_table(extraction, args.results / "tables" / "exp4_extraction")

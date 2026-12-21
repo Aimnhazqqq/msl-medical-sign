@@ -268,10 +268,29 @@ Added after Exp 3 showed that 3c and 3f help different signers. Config `configs/
   accuracy 0.903. Every signer improves, and the validation signers agree (+0.172).
 - Left-handed signers 0.619, right-handed 0.648: the handedness gap is almost gone.
 - Albert gains least (0.503). He has the most missing hands, which neither change addresses.
-- Only seed 0. The setup was found by looking at LOSO test results (the ablations), so 0.640 is a little
-  optimistic as an estimate for new people. The validation signers point the same way, which
-  makes a pure test-set accident unlikely. Seeds 1 and 2 would make it firmer.
-- Median best epoch 73 (range 38 to 148).
+- The setup was found by looking at LOSO test results (the ablations), so its score is a little optimistic
+  as an estimate for new people. The validation signers point the same way, which makes a pure test-set
+  accident unlikely.
+
+### 3h with seeds 0, 1 and 2 (21 more runs: seeds 1 and 2 added on 21 December 2026)
+
+| Model (3 seeds) | Amy | Albert | Choo | Ernest | Joel | Sue | Sue_mum | Mean | SD |
+|---|---|---|---|---|---|---|---|---|---|
+| Transformer conv1d (Exp 1) | 0.393 | 0.424 | 0.546 | 0.379 | 0.471 | 0.606 | 0.416 | 0.462 | 0.085 |
+| **3h hands only + mirroring** | 0.581 | 0.521 | 0.691 | 0.632 | 0.693 | 0.755 | 0.574 | **0.635** | 0.082 |
+
+- Mean over the signers per seed: 0.640, 0.641 and 0.626, so the result is not one lucky seed.
+- Accuracy 0.686 (Exp 1 conv1d 0.523), top-5 accuracy 0.903 (0.786).
+- Wilcoxon against the Exp 1 conv1d model: +0.173, better for 7 of 7 signers, p = 0.016 (the smallest
+  possible with 7 signers). Against the Exp 1 linear Transformer: +0.153, 7 of 7, p = 0.016.
+- Left-handed signers 0.606, right-handed 0.647 (Exp 1 conv1d: 0.386 and 0.493).
+- Median best epoch 66 (range 38 to 148) over the 21 runs.
+- **Still hard: signs made at the face.** Per-sign F1: Gigi 0.05, Mulut 0.18, Hidung 0.27, Mata 0.40,
+  Lidah 0.40, Bibir 0.41. Most confused pairs: Hidung / Lidah 27, Hidung / Mulut 23, Bengkak / Krim 23,
+  Bibir / Mulut 22, Kulit / Tulang 21 (3 seeds added). Hands-only input has no face points at all, so
+  these signs can only be told apart by the hand position relative to the shoulders. Face landmarks
+  are out of scope (CLAUDE.md), so this is a known limit. Perut / Sakit perut: 12 confusions.
+- Tables: `results/tables/exp3h_*`.
 
 ## Phase 3, Exp 2: seen signers (Kaggle split) against unseen signers (LOSO)
 
@@ -304,3 +323,52 @@ test clips, so these numbers are rough.
    generalising to new people, not about learning the signs.
 3. In the Kaggle split, the other takes of the same sign by the same person are usually in training, so
    the test clips are close copies of training clips. Training accuracy reaches 0.99 to 1.00.
+
+## Phase 3, Exp 4: size and speed (CPU)
+
+### What was run
+- `src/efficiency.py --configs exp1_bilstm exp1_transformer_linear exp1_transformer_conv1d
+  exp3h_hands_only_flip --raw data/raw --threads 4`, with nothing else running.
+- Laptop: AMD Ryzen 7 7435HS (8 cores), PyTorch 2.16 on the CPU, 4 threads.
+- Time per clip: median of 100 runs at batch size 1, after 20 warm-up runs. Training time: round 1
+  (test Amy) trained alone, both learning rates included, as in every other run.
+- MediaPipe: 14 clips (2 per signer) extracted one at a time.
+
+### Results
+
+| Model | Parameters | File (MB) | Preprocessing (ms per clip) | Model (ms per clip) | Training round 1 (s, 2 learning rates) | Epochs in round 1 |
+|---|---|---|---|---|---|---|
+| BiLSTM | 709,160 | 2.85 | 0.87 | 2.51 | 487 | 128 |
+| Transformer (linear) | 303,912 | 1.23 | 0.87 | 1.25 | 357 | 73 |
+| Transformer (conv1d) | 469,928 | 1.90 | 0.87 | 1.85 | 363 | 96 |
+| 3h conv1d, hands only + mirroring | 406,568 | 1.65 | 0.88 | 1.86 | 303 | 65 |
+
+**MediaPipe keypoint extraction:** median 5.5 s per clip, 60 ms per frame (1 clip at a time). In
+Phase 1 (2 clips at a time) it was 6.1 s per clip.
+
+### What we see
+1. **All models are small and fast:** under 1M parameters, under 3 MB, and 1 to 2.5 ms per clip.
+2. **MediaPipe is the bottleneck.** Extracting the keypoints takes about 5.5 s per clip, roughly 2,000
+   to 4,000 times longer than the model. A 3-second clip (90 frames at 30 fps) takes about 5.5 s to
+   process, so the full pipeline runs at about half real-time speed on this laptop. This matters for the
+   prototype: the user will wait about 5 to 10 seconds per clip, almost all of it for MediaPipe.
+3. The BiLSTM is the largest and slowest model and also the least accurate. The linear Transformer is
+   the smallest and fastest. The difference between the Transformers (0.6 ms) is too small to matter
+   next to MediaPipe.
+4. Training times depend on how many epochs early stopping allows, so they are only a rough guide.
+
+## Phase 3 conclusions
+1. **Unseen signers are the real difficulty.** Seen signers: about 0.84 macro F1. Unseen signers:
+   0.38 to 0.46 for the Exp 1 models (Exp 2).
+2. **Transformers beat the BiLSTM on unseen signers** (Exp 1), but the proposed **conv1d stem was
+   not better than a plain linear stem** (0.462 against 0.483, p = 0.69). It was more even across
+   signers. We report this as a negative result.
+3. **The input matters more than the architecture.** Shoulder normalisation (−0.128 without it),
+   mirroring (+0.075) and hands-only input (+0.116) each change the score more than the choice of
+   model. Together, mirroring and hands only raise the conv1d model to **0.635 ± 0.082** (3 seeds).
+4. **No clear effect** from velocity features, interpolation with presence flags, or the family link.
+5. **Remaining weaknesses:** signs at the face (no face landmarks), Albert (most missing hands), and
+   MediaPipe speed.
+6. **Proposed final model for Phase 4:** the 3h setup (conv1d Transformer, hands only, mirroring),
+   trained on all 7 signers for 66 epochs (the median best epoch of its 21 LOSO runs) with learning
+   rate 0.0005 (chosen in 12 of the 21 runs).

@@ -151,3 +151,18 @@ Each entry gives the date, the decision, the reason and the alternatives conside
   whether the gains add up. This decides the configuration of the final model.
 - **Note for the report:** this setup was chosen after looking at LOSO test results, so its LOSO score is
   slightly optimistic. The validation signers agree with the test signers for 3c, 3f and 3h.
+
+## 2026-12-21: Configuration and length of the final model (proposed for Phase 4)
+- **Decision:** the final model uses the 3h setup (conv1d Transformer, hands only, mirroring), trained on all
+  7 signers for 66 epochs with the learning rate that most of its LOSO runs chose (0.0005, 12 of 21 runs), and no early stopping.
+- **Reason:** 3h is the best setup on both the validation signers and the test signers, for all 3 seeds.
+  CLAUDE.md says "the median best-epoch count from Exp 1"; we take the median of the 21 3h runs instead,
+  because those runs used exactly the setup of the final model.
+- **Alternatives:** the Exp 1 conv1d model as in the original plan (0.462, clearly worse); the median best epoch
+  of the Exp 1 conv1d runs (55), which belongs to a different input.
+
+## 2026-12-21: How speed was measured (Exp 4)
+- **Decision:** 4 PyTorch threads, batch size 1, median of 100 runs after 20 warm-up runs, nothing else running.
+  Training time is one round trained alone. MediaPipe is timed on 14 clips, one at a time.
+- **Reason:** the Flask prototype handles one clip at a time on a normal laptop. The training times in
+  `runs.csv` come from 6 runs at once, so they are not used for Exp 4.
